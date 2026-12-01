@@ -52,6 +52,22 @@ La connexion se fait avec GitHub, grâce à l'application OAuth « Douane Afriqu
 
 À chaque envoi sur GitHub, l'action **Vérification du site** contrôle que tous les liens, images et scripts des pages existent (`scripts/verifier-liens.mjs`).
 
+## Version Cloudflare Pages
+
+Le même site peut être publié sur Cloudflare Pages, sans rien enlever de la version Netlify.
+
+| Netlify | Cloudflare |
+|---|---|
+| `netlify/functions/*.mjs` | `functions/` (Pages Functions, mêmes adresses `/api/...`) |
+| Netlify Blobs « demandes » et « presence » | Base D1 `douane-afrique` (tables dans `cloudflare/schema.sql`) |
+| Netlify Forms + `demande-recue` | `functions/verification/merci/index.js` range la demande envoyée par le formulaire |
+| Variable `ADMIN_CLE` | Secret `ADMIN_CLE` du projet Pages |
+| Redirections de `netlify.toml` | `dist/_redirects`, créé par `scripts/construire-cloudflare.mjs` |
+| `/admin/` | Renvoie vers l'espace admin sur Netlify (connexion GitHub par Netlify) |
+
+Mise en ligne : `npm run cf:deploy` (prépare `dist/` puis l'envoie avec Wrangler). Essai local : `npm run cf:dev`.
+Sur Cloudflare, pas de notification e-mail automatique à chaque demande : consulter `/suivi/`.
+
 ## Logiciels libres inclus
 
 | Outil | Version | Licence | Emplacement |

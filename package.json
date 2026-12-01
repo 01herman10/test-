@@ -4,12 +4,16 @@
   "type": "module",
   "description": "Calculateur de douane UEMOA, vérification avant achat et API",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "cf:build": "node scripts/construire-cloudflare.mjs",
+    "cf:dev": "node scripts/construire-cloudflare.mjs && wrangler pages dev",
+    "cf:deploy": "node scripts/construire-cloudflare.mjs && wrangler pages deploy"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.6"
   },
   "devDependencies": {
-    "@netlify/functions": "6.0.3"
+    "@netlify/functions": "6.0.3",
+    "wrangler": "4.164.0"
   }
 }

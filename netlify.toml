@@ -42,3 +42,22 @@
   to = "/404"
   status = 404
   force = true
+
+# Fichiers source de la version Cloudflare Pages : pas des pages publiques non plus.
+[[redirects]]
+  from = "/functions/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/cloudflare/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/wrangler.toml"
+  to = "/404"
+  status = 404
+  force = true
