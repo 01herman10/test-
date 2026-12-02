@@ -10,7 +10,7 @@ export const STATUTS = {
   abandonnee: "Abandonnée",
 };
 
-const NOMS_ACHAT = ["France", "Belgique", "Allemagne", "Pays-Bas", "Italie", "Espagne", "Canada", "États-Unis", "Autre"];
+const NOMS_ACHAT = ["France", "Belgique", "Allemagne", "Pays-Bas", "Italie", "Espagne", "Canada", "États-Unis", "Chine", "Émirats arabes unis", "Nigeria", "Ghana", "Maroc", "Autre"];
 
 function texte(v, max = 500) {
   return v == null ? "" : String(v).trim().slice(0, max);
@@ -114,7 +114,9 @@ export function numeroInternational(numero) {
 }
 
 export function lienWhatsApp(fiche) {
-  const n = numeroInternational(fiche.client.whatsapp);
+  // Numéro déjà mis au format international par le serveur (libphonenumber-js) quand il est disponible.
+  const verifie = /^\+\d{8,15}$/.test(fiche.client.whatsappInternational || "") ? fiche.client.whatsappInternational.slice(1) : null;
+  const n = verifie || numeroInternational(fiche.client.whatsapp);
   const msg = encodeURIComponent(messageWhatsApp(fiche));
   return n ? `https://wa.me/${n}?text=${msg}` : `https://wa.me/?text=${msg}`;
 }

@@ -63,10 +63,23 @@ Le même site peut être publié sur Cloudflare Pages, sans rien enlever de la v
 | Netlify Forms + `demande-recue` | `functions/verification/merci/index.js` range la demande envoyée par le formulaire |
 | Variable `ADMIN_CLE` | Secret `ADMIN_CLE` du projet Pages |
 | Redirections de `netlify.toml` | `dist/_redirects`, créé par `scripts/construire-cloudflare.mjs` |
-| `/admin/` | Renvoie vers l'espace admin sur Netlify (connexion GitHub par Netlify) |
+| Connexion GitHub de `/admin/` (OAuth Netlify) | `functions/api/auth.js` et `callback.js`, activés quand `GITHUB_CLIENT_ID` est rempli dans `wrangler.toml` (sinon `/admin/` renvoie vers Netlify) |
 
-Mise en ligne : `npm run cf:deploy` (prépare `dist/` puis l'envoie avec Wrangler). Essai local : `npm run cf:dev`.
+**Mise en ligne automatique** : `.github/workflows/cloudflare.yml` lance les tests puis met le site en ligne à chaque envoi sur GitHub (branche `main` → adresse principale, autres branches → adresse d'essai `<branche>.douane-afrique.pages.dev`). Il faut les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
+À la main : `npm run cf:deploy`. Les en-têtes de sécurité (`dist/_headers`) sont créés au même moment.
 Sur Cloudflare, pas de notification e-mail automatique à chaque demande : consulter `/suivi/`.
+
+## Langues
+
+Français (par défaut), anglais, portugais, arabe (de droite à gauche) et swahili, avec un sélecteur en haut de chaque page publique. Les textes sont dans `i18n/<langue>.json` ; `i18n/i18n.js` explique comment **ajouter une langue** (un fichier + une ligne). `npm test` vérifie qu'aucun texte ne manque et qu'en français le calculateur donne mot pour mot les phrases de l'API. L'espace `/suivi/` et l'API restent en français. Les traductions ont été écrites avec soin mais doivent être relues par une personne de langue maternelle, surtout pour le vocabulaire douanier.
+
+## Monnaies
+
+Les montants peuvent être saisis en franc CFA de l'Ouest (XOF) ou du Centre (XAF), euro, dollar américain, naira, cedi, dirham marocain, yuan chinois ou dirham des Émirats. Les taxes restent calculées et affichées en FCFA, avec un rappel dans la monnaie choisie.
+- Taux fixe légal : 1 € = 655,957 FCFA (XOF et XAF, à parité), jamais pris d'une source extérieure.
+- Autres monnaies : taux du jour récupérés par `GET /api/taux`, gardés 6 h dans la base D1, avec leur date affichée sous le sélecteur. Source principale [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (domaine public, CC0-1.0), secours [ExchangeRate-API](https://www.exchangerate-api.com) (accès libre, attribution affichée). Un taux hors des bornes de `douane/monnaies.js` est refusé.
+- `/api/estimation` accepte aussi ces monnaies (`devise=USD`, etc.).
+- Sur Netlify, `/api/taux` n'existe pas : le calculateur y propose seulement le franc CFA et l'euro.
 
 ## Logiciels libres inclus
 
@@ -75,3 +88,8 @@ Sur Cloudflare, pas de notification e-mail automatique à chaque demande : consu
 | Swiper | 14.3.0 | MIT | `vitrine/lib/swiper/` |
 | PhotoSwipe | 5.4.4 | MIT | `vitrine/lib/photoswipe/` |
 | Decap CMS | 3.17.1 | MIT | chargé depuis unpkg.com par `admin/index.html` |
+| [i18next](https://github.com/i18next/i18next) | 27.1.5 | MIT | `lib/i18next/` (un seul fichier, `dist/esm/i18next.js` du paquet npm, empreinte vérifiée) |
+| [libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js) | 1.13.16 | MIT | dépendance npm, utilisée seulement par les fonctions Cloudflare (`cloudflare/telephone.js`) |
+| Wrangler | 4.164.0 | MIT ou Apache-2.0 | dépendance de développement (mise en ligne Cloudflare) |
+
+Données : taux de change de [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (CC0-1.0) et, en secours, de [ExchangeRate-API](https://www.exchangerate-api.com) (accès libre avec attribution). Police arabe IBM Plex Sans Arabic (SIL Open Font License), chargée depuis Google Fonts seulement en arabe.

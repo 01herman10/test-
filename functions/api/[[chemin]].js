@@ -14,10 +14,12 @@ const description = (base) => ({
       methode: "GET ou POST", chemin: "/api/estimation", acces: "public", role: "Droits, taxes et limite d'âge d'un véhicule.",
       parametres: {
         pays: "BJ, BF, CI, GW, ML, NE, SN ou TG (obligatoire)", type: "voiture, suv, taxi, moto, tricycle, pickup, bus, camion, tracteur (défaut : voiture)",
-        etat: "occasion ou neuf (défaut : occasion)", annee: "année de fabrication, ex. 2021", prix: "nombre", fret: "nombre", assurance: "nombre", devise: "EUR ou XOF (défaut : EUR)",
+        etat: "occasion ou neuf (défaut : occasion)", annee: "année de fabrication, ex. 2021", prix: "nombre", fret: "nombre", assurance: "nombre",
+        devise: "XOF, XAF, EUR, USD, NGN, GHS, MAD, CNY ou AED (défaut : EUR). Hors francs CFA et euro : conversion au taux du jour.",
       },
       exemple: `${base}/api/estimation?pays=CI&type=voiture&annee=2021&prix=5000&fret=400&assurance=100&devise=EUR`,
     },
+    { methode: "GET", chemin: "/api/taux", acces: "public", role: "Taux de change du jour (unités pour 1 €), date et source. 1 € = 655,957 FCFA (fixe)." },
     { methode: "POST", chemin: "/api/verification", acces: "public (page /verification/)", role: "Enregistre une demande de vérification (JSON)." },
     { methode: "POST", chemin: "/api/presence", acces: "public (pages du site)", role: "Signal anonyme de visite, toutes les 30 s." },
     { methode: "GET", chemin: "/api/presence", acces: "privé", role: "Visiteurs en direct et total des dernières 24 h." },

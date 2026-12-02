@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 </head>
 <body style="margin:0">
-<title>Calculateur Douane Véhicule</title>
+<title data-i18n="calc.titrePage">Calculateur Douane Véhicule</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +76,9 @@ ol.lines li{display:grid;grid-template-columns:52px 1fr auto;gap:4px 12px;paddin
 .code{font-family:var(--f-mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 0;text-align:center}
 .lab{font-weight:600;min-width:0}
 .lab small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
-.amt{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.amt{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.amt,#total,.sub b{direction:ltr;unicode-bidi:isolate}
+.big{display:flex;flex-direction:column;align-items:flex-end}
 li.cif .amt{color:var(--muted)}
 .total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mark);color:var(--mark-ink);border-radius:10px;padding:14px 16px}
 .total span:first-child{font-weight:600}
@@ -96,219 +98,319 @@ nav.outils{display:flex;justify-content:flex-end;gap:8px 18px;flex-wrap:wrap}
 .cta-verif small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 nav.outils a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
 nav.outils a:hover{text-decoration:underline}
+nav.outils{align-items:center}
+select.langue{width:auto;font-size:14px;padding:6px 10px;background:var(--surface)}
+select.langue:empty{display:none}
+.total .eq,.sub .eq{display:block;font-size:13px;font-weight:500;font-family:var(--f-body);opacity:.85}
+.taux{margin:0;font-size:12.5px;color:var(--muted)}
+.taux a{color:var(--accent)}
 .fine{font-size:13px;color:var(--muted);margin:0;max-width:75ch}
+:root:lang(ar){--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--f-display:"IBM Plex Sans Arabic",system-ui,sans-serif}
+:root:lang(ar) .eyebrow{letter-spacing:0;text-transform:none;font-family:var(--f-body)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <div class="wrap">
-  <nav class="outils"><a href="verification/">Faire vérifier mon véhicule</a><a href="vitrine/">Notre vitrine →</a></nav>
+  <nav class="outils">
+    <select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select>
+    <a href="verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a><a href="vitrine/" data-i18n="commun.vitrineFleche">Notre vitrine →</a>
+  </nav>
   <header>
-    <div class="eyebrow">Zone UEMOA · 8 pays</div>
-    <h1>Combien vais-je payer à la douane&nbsp;?</h1>
-    <p class="lead">Entrez votre véhicule, sa valeur et le pays d'arrivée. Le calcul détaille chaque taxe et explique pourquoi vous la payez.</p>
+    <div class="eyebrow" data-i18n="calc.eyebrow">Zone UEMOA · 8 pays</div>
+    <h1 data-i18n="calc.titre">Combien vais-je payer à la douane&nbsp;?</h1>
+    <p class="lead" data-i18n="calc.intro">Entrez votre véhicule, sa valeur et le pays d'arrivée. Le calcul détaille chaque taxe et explique pourquoi vous la payez.</p>
   </header>
 
   <div class="grid">
-    <section class="card" aria-label="Informations du véhicule">
+    <section class="card" aria-label="Informations du véhicule" data-i18n-attr="aria-label:calc.infosVehicule">
       <form id="f" novalidate>
-        <h2 class="h">Votre véhicule</h2>
+        <h2 class="h" data-i18n="calc.votreVehicule">Votre véhicule</h2>
         <div class="field">
-          <label for="pays">Pays d'arrivée</label>
+          <label for="pays" data-i18n="calc.paysArrivee">Pays d'arrivée</label>
           <select id="pays"></select>
         </div>
         <div class="field">
-          <label for="type">Type de véhicule</label>
+          <label for="type" data-i18n="calc.typeVehicule">Type de véhicule</label>
           <select id="type"></select>
         </div>
         <div class="row2">
           <div class="field">
-            <span class="lbl" id="etat-l">État</span>
+            <span class="lbl" id="etat-l" data-i18n="calc.etat">État</span>
             <div class="seg" role="radiogroup" aria-labelledby="etat-l">
-              <input type="radio" name="etat" id="etat-occ" value="occasion" checked><label for="etat-occ">Occasion</label>
-              <input type="radio" name="etat" id="etat-neuf" value="neuf"><label for="etat-neuf">Neuf</label>
+              <input type="radio" name="etat" id="etat-occ" value="occasion" checked><label for="etat-occ" data-i18n="calc.occasion">Occasion</label>
+              <input type="radio" name="etat" id="etat-neuf" value="neuf"><label for="etat-neuf" data-i18n="calc.neuf">Neuf</label>
             </div>
           </div>
           <div class="field">
-            <label for="annee">Année de fabrication</label>
+            <label for="annee" data-i18n="calc.annee">Année de fabrication</label>
             <input id="annee" type="number" inputmode="numeric" min="1980" step="1" value="2022">
           </div>
         </div>
 
         <hr class="sep">
-        <h2 class="h">Prix et transport</h2>
+        <h2 class="h" data-i18n="calc.prixTransport">Prix et transport</h2>
         <div class="field">
-          <span class="lbl" id="dev-l">Devise</span>
-          <div class="seg" role="radiogroup" aria-labelledby="dev-l">
-            <input type="radio" name="devise" id="dev-eur" value="EUR" checked><label for="dev-eur">Euro (€)</label>
-            <input type="radio" name="devise" id="dev-xof" value="XOF"><label for="dev-xof">FCFA</label>
-          </div>
+          <label for="devise" data-i18n="calc.monnaie">Monnaie de vos montants</label>
+          <select id="devise"><option value="EUR">Euro (EUR)</option><option value="XOF">Franc CFA (XOF)</option></select>
           <p class="conv" id="conv" aria-live="polite" hidden></p>
+          <p class="taux" id="taux-info"></p>
         </div>
         <div class="field">
-          <label for="prix">Prix d'achat du véhicule <span class="cur">(€)</span></label>
+          <label for="prix"><span data-i18n="calc.prix">Prix d'achat du véhicule</span> <span class="cur">(€)</span></label>
           <input id="prix" class="money" type="text" inputmode="decimal" autocomplete="off" value="5000" aria-describedby="prix-err">
           <p class="err" id="prix-err" hidden></p>
         </div>
         <div class="row2">
           <div class="field">
-            <label for="fret">Fret maritime <span class="cur">(€)</span></label>
+            <label for="fret"><span data-i18n="calc.fret">Fret maritime</span> <span class="cur">(€)</span></label>
             <input id="fret" class="money" type="text" inputmode="decimal" autocomplete="off" value="400" aria-describedby="fret-err">
             <p class="err" id="fret-err" hidden></p>
           </div>
           <div class="field">
-            <label for="assur">Assurance transport <span class="cur">(€)</span></label>
+            <label for="assur"><span data-i18n="calc.assurance">Assurance transport</span> <span class="cur">(€)</span></label>
             <input id="assur" class="money" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="assur-err">
             <p class="err" id="assur-err" hidden></p>
           </div>
         </div>
-        <p class="hint">Exemple prérempli : une voiture d'occasion de 2022 à 5&nbsp;000&nbsp;€. Remplacez par vos chiffres (virgule ou point acceptés), le calcul se met à jour tout seul.</p>
+        <p class="hint" data-i18n="calc.exemple">Exemple prérempli : une voiture d'occasion de 2022 à 5&nbsp;000&nbsp;€. Remplacez par vos chiffres (virgule ou point acceptés), le calcul se met à jour tout seul.</p>
       </form>
     </section>
 
-    <section class="card ticket" aria-label="Résultat du calcul">
+    <section class="card ticket" aria-label="Résultat du calcul" data-i18n-attr="aria-label:calc.resultat">
       <div class="ticket-head">
-        <span class="eyebrow">Bulletin d'estimation</span>
+        <span class="eyebrow" data-i18n="calc.bulletin">Bulletin d'estimation</span>
         <strong id="t-port"></strong>
       </div>
       <div id="alerte" class="alert" role="status" aria-live="polite"></div>
       <div id="transit" class="alert info" hidden></div>
       <div id="calc" class="ticket" style="gap:14px">
         <ol class="lines" id="lignes"></ol>
-        <div class="total" aria-live="polite" aria-atomic="true"><span>Total droits et taxes</span><span class="big" id="total"></span></div>
-        <div class="sub"><span>Soit <b id="pct"></b> de la valeur CIF</span><span><span id="l-grand">Coût total au port</span> : <b id="grand"></b></span></div>
+        <div class="total" aria-live="polite" aria-atomic="true"><span data-i18n="calc.total">Total droits et taxes</span><span class="big"><span id="total"></span><span class="eq" id="total-eq" hidden></span></span></div>
+        <div class="sub"><span id="l-pct">Soit <b id="pct"></b> de la valeur CIF</span><span><span id="l-grand">Coût total au port</span><span id="l-deux"> : </span><b id="grand"></b><span class="eq" id="grand-eq" hidden></span></span></div>
       </div>
-      <a class="cta-verif" id="cta-verif" href="verification/"><span>Vous achetez ce véhicule en Europe ?<small>Faites vérifier l'annonce avant de payer : âge, coût total, papiers.</small></span><span>Faire vérifier →</span></a>
+      <a class="cta-verif" id="cta-verif" href="verification/"><span><span data-i18n="calc.ctaTitre">Vous achetez ce véhicule à l'étranger ?</span><small data-i18n="calc.ctaTexte">Faites vérifier l'annonce avant de payer : âge, coût total, papiers.</small></span><span data-i18n="calc.ctaBouton">Faire vérifier →</span></a>
     </section>
   </div>
 
-  <section class="card docs" aria-label="Documents à préparer">
-    <h2 class="h">Papiers à préparer à l'arrivée</h2>
+  <section class="card docs" aria-label="Documents à préparer" data-i18n-attr="aria-label:calc.documents">
+    <h2 class="h" data-i18n="calc.papiers">Papiers à préparer à l'arrivée</h2>
     <ul id="docs"></ul>
   </section>
 
-  <p class="fine">Estimation indicative, basée sur le tarif commun UEMOA. Chaque ligne est arrondie au franc, comme sur un bulletin de liquidation. Le montant réel peut varier selon la cylindrée, l'âge, les taxes nationales et la valeur retenue par la douane. Non inclus : honoraires du transitaire, frais de port et de parking, immatriculation, assurance locale. Vérifiez toujours auprès des douanes ou d'un transitaire agréé.</p>
+  <p class="fine" data-i18n="calc.avertissement">Estimation indicative, basée sur le tarif commun UEMOA. Chaque ligne est arrondie au franc, comme sur un bulletin de liquidation. Le montant réel peut varier selon la cylindrée, l'âge, les taxes nationales et la valeur retenue par la douane. Non inclus : honoraires du transitaire, frais de port et de parking, immatriculation, assurance locale. Vérifiez toujours auprès des douanes ou d'un transitaire agréé.</p>
 </div>
 
 <script type="module">
-import { EUR, PAYS, TYPES, estimer, phraseAge } from "./douane/regles.js";
-(function(){
-  var MONTANTS = ["prix","fret","assur"];
-  var $ = function(id){ return document.getElementById(id); };
+import { EUR, PAYS, TYPES, estimer } from "./douane/regles.js";
+import { DEVISES, symbole, tauxParEuro, convertir, montantsPourEstimation } from "./douane/monnaies.js";
+import { demarrerLangue, t, localeNombres } from "./i18n/i18n.js";
+import { phraseAgeTraduite, documentsTraduits } from "./i18n/phrases.js";
 
-  var selP = $("pays");
-  Object.keys(PAYS).forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent=PAYS[k].nom; selP.appendChild(o); });
-  selP.value="CI";
-  var selT = $("type");
-  TYPES.forEach(function(t){ var o=document.createElement("option"); o.value=t.id; o.textContent=t.nom; selT.appendChild(o); });
+const MONTANTS = ["prix", "fret", "assur"];
+const $ = (id) => document.getElementById(id);
+const selP = $("pays"), selT = $("type"), selD = $("devise");
+const anneeMax = new Date().getFullYear();
+$("annee").max = anneeMax;
 
-  var anneeMax = new Date().getFullYear();
-  $("annee").max = anneeMax;
+let taux = tauxParEuro({});   // francs CFA et euro (taux fixes) tant que les taux du jour ne sont pas chargés
+let infoTaux = null;          // { date, source, lienSource, ancien }
+let tauxCharges = false;
 
-  // Lit un montant saisi à la française ("5 000,50") ou à l'anglaise ("5000.50").
-  // Renvoie null si le champ est vide, NaN si la saisie n'est pas un montant valide.
-  function lireMontant(el){
-    var s = el.value.replace(/[\s  ]/g,"").replace(",",".");
-    if(s==="") return null;
-    var v = /^\d*\.?\d+$|^\d+\.$/.test(s) ? Number(s) : NaN;
-    return isFinite(v) ? v : NaN;
+// Lit un montant saisi à la française ("5 000,50") ou à l'anglaise ("5000.50").
+// Renvoie null si le champ est vide, NaN si la saisie n'est pas un montant valide.
+function lireMontant(el) {
+  const s = el.value.replace(/[\s  ]/g, "").replace(",", ".");
+  if (s === "") return null;
+  const v = /^\d*\.?\d+$|^\d+\.$/.test(s) ? Number(s) : NaN;
+  return isFinite(v) ? v : NaN;
+}
+function montant(id) {
+  const el = $(id), err = $(id + "-err"), v = lireMontant(el);
+  if (v !== v) {
+    el.setAttribute("aria-invalid", "true");
+    err.textContent = t("calc.montantInvalide");
+    err.hidden = false;
+    return 0;
   }
-  function montant(id){
-    var el=$(id), err=$(id+"-err"), v=lireMontant(el);
-    if(v!==v){
-      el.setAttribute("aria-invalid","true");
-      err.textContent="Montant non reconnu. Utilisez seulement des chiffres, par exemple 5000 ou 5000,50.";
-      err.hidden=false;
-      return 0;
-    }
-    el.removeAttribute("aria-invalid"); err.hidden=true;
-    return v===null ? 0 : v;
-  }
-  function ecrireMontant(v, devise){
-    return devise==="XOF" ? String(Math.round(v)) : String(Math.round(v*100)/100).replace(".",",");
-  }
-  function fcfa(n){ return Math.round(n).toLocaleString("fr-FR") + " FCFA"; }
-  function radio(name){ var r=document.querySelector('input[name="'+name+'"]:checked'); return r ? r.value : ""; }
+  el.removeAttribute("aria-invalid"); err.hidden = true;
+  return v === null ? 0 : v;
+}
+const nombre = (n, options) => new Intl.NumberFormat(localeNombres(), options).format(n);
+const separateurDecimal = () => (new Intl.NumberFormat(localeNombres()).formatToParts(1.5).find((x) => x.type === "decimal") || { value: "." }).value;
+function ecrireMontant(v, devise) {
+  if (devise === "XOF" || devise === "XAF") return String(Math.round(v));
+  return String(Math.round(v * 100) / 100).replace(".", separateurDecimal());
+}
+const fcfa = (n) => nombre(Math.round(n)) + " FCFA";
+function enDevise(n, code) {
+  if (code === "XOF") return fcfa(n);
+  if (code === "XAF") return nombre(Math.round(n)) + " FCFA (XAF)";
+  return nombre(n, { style: "currency", currency: code, maximumFractionDigits: 0 });
+}
+const radio = (name) => (document.querySelector('input[name="' + name + '"]:checked') || {}).value || "";
+// Garde un montant écrit de gauche à droite (« 1 USD = 600,89 FCFA ») dans le bon ordre au milieu d'un texte arabe.
+const isoler = (s) => "⁦" + s + "⁩";
 
-  // Convertit les montants déjà saisis quand on change de devise, pour que le calcul reste juste.
-  var devisePrec = radio("devise");
-  function changerDevise(){
-    var d = radio("devise");
-    if(d===devisePrec) return;
-    var convertis = 0;
-    MONTANTS.forEach(function(id){
-      var el=$(id), v=lireMontant(el);
-      if(v===null || v!==v) return;
-      el.value = ecrireMontant(d==="XOF" ? v*EUR : v/EUR, d);
-      convertis++;
-    });
-    var c=$("conv");
-    c.textContent = convertis ? "Montants convertis en "+(d==="XOF"?"FCFA":"euros")+" au taux fixe 1 € = 655,957 FCFA." : "";
-    c.hidden = !convertis;
-    devisePrec = d;
+/** Écrit la phrase de la clé dans el, la valeur de la variable `nom` en gras (sans HTML : texte seulement). */
+function phraseAvecGras(el, cle, nom, valeur, idGras) {
+  const marque = "\u0001";
+  const [avant, apres = ""] = t(cle, { [nom]: marque }).split(marque);
+  const b = document.createElement("b");
+  if (idGras) b.id = idGras;
+  b.textContent = valeur;
+  el.replaceChildren(avant, b, apres);
+}
+
+function remplirListes() {
+  const vP = selP.value || "CI", vT = selT.value || "voiture", vD = selD.value || "EUR";
+  selP.replaceChildren(...Object.keys(PAYS).map((k) => new Option(t(`pays.${k}.nom`), k)));
+  selT.replaceChildren(...TYPES.map((x) => new Option(t(`types.${x.id}`), x.id)));
+  selD.replaceChildren(...DEVISES.map((d) => { const o = new Option(t(`devises.${d.code}`), d.code); o.disabled = !taux[d.code]; return o; }));
+  selP.value = vP; selT.value = vT; selD.value = taux[vD] ? vD : "EUR";
+}
+
+function afficherTaux() {
+  const el = $("taux-info");
+  const fixe = t("calc.tauxFixe");
+  if (!infoTaux) { el.textContent = fixe + (tauxCharges ? " " + t("calc.tauxIndisponible") : ""); return; }
+  const date = new Intl.DateTimeFormat(localeNombres(), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(infoTaux.date + "T00:00:00Z"));
+  let source = infoTaux.source || "?";
+  if (infoTaux.lienSource) {
+    source = document.createElement("a");
+    source.href = infoTaux.lienSource; source.textContent = infoTaux.source; source.rel = "noopener"; source.target = "_blank";
+  }
+  el.replaceChildren(fixe + " " + t(infoTaux.ancien ? "calc.tauxAncien" : "calc.tauxDuJour", { date }) + " ", source, ".");
+}
+
+// Convertit les montants déjà saisis quand on change de monnaie, pour que le calcul reste juste.
+let devisePrec = "EUR";
+function changerDevise() {
+  const d = selD.value;
+  if (d === devisePrec) return;
+  let n = 0;
+  for (const id of MONTANTS) {
+    const el = $(id), v = lireMontant(el);
+    if (v === null || v !== v) continue;
+    const c = convertir(v, devisePrec, d, taux);
+    if (c === null) continue;
+    el.value = ecrireMontant(c, d);
+    n++;
+  }
+  const c = $("conv");
+  c.textContent = n ? t("calc.convertis", { devise: t(`devises.${d}`) }) : "";
+  c.hidden = !n;
+  devisePrec = d;
+}
+
+function ligne(code, titre, explication, valeur, cls) {
+  const li = document.createElement("li");
+  if (cls) li.className = cls;
+  const c = document.createElement("span"); c.className = "code"; c.textContent = code;
+  const lab = document.createElement("span"); lab.className = "lab"; lab.textContent = titre;
+  const s = document.createElement("small"); s.textContent = explication; lab.appendChild(s);
+  const a = document.createElement("span"); a.className = "amt"; a.textContent = fcfa(valeur);
+  li.append(c, lab, a);
+  return li;
+}
+
+function texteCif(devise) {
+  if (devise === "XOF") return t("calc.cifTexte");
+  if (devise === "XAF") return t("calc.cifTexteXaf");
+  const unite = devise === "EUR"
+    ? "1 € = " + nombre(EUR, { maximumFractionDigits: 3 }) + " FCFA"
+    : "1 " + devise + " = " + nombre(convertir(1, devise, "XOF", taux), { maximumFractionDigits: 2 }) + " FCFA";
+  return t("calc.cifTexteConverti", { taux: isoler(unite) });
+}
+
+function calculer() {
+  const code = selP.value, p = PAYS[code];
+  const ty = TYPES.find((x) => x.id === selT.value) || TYPES[0];
+  const devise = selD.value, etat = radio("etat"), annee = parseInt($("annee").value, 10);
+
+  document.querySelectorAll(".cur").forEach((el) => { el.textContent = "(" + symbole(devise) + ")"; });
+  $("t-port").textContent = t(`pays.${code}.port`);
+  // Le formulaire de vérification comprend les euros et les francs CFA : les autres monnaies y sont envoyées en euros.
+  const prixSaisi = lireMontant($("prix"));
+  let lienPrix = "";
+  if (prixSaisi > 0) {
+    if (devise === "XOF" || devise === "XAF") lienPrix = "&prix=" + Math.round(prixSaisi) + "&devise=XOF";
+    else { const e = convertir(prixSaisi, devise, "EUR", taux); if (e !== null) lienPrix = "&prix=" + Math.round(e) + "&devise=EUR"; }
+  }
+  $("cta-verif").href = "verification/?pays=" + encodeURIComponent(code) + "&type=" + encodeURIComponent(ty.id) + (annee ? "&annee=" + annee : "") + lienPrix;
+  $("l-grand").textContent = t(p.enclave ? "calc.coutArrivee" : "calc.coutPort");
+  $("l-deux").textContent = t("commun.deuxPoints");
+  $("transit").hidden = !p.enclave;
+  $("transit").textContent = p.enclave ? t("calc.transit", { ville: t(`pays.${code}.ville`) }) : "";
+
+  // Chaque ligne est arrondie au franc avant d'être additionnée : le total est la somme exacte des lignes affichées.
+  const saisis = { prix: montant("prix"), fret: montant("fret"), assurance: montant("assur") };
+  let m;
+  try { m = montantsPourEstimation(saisis, devise, taux); } catch { m = { prix: 0, fret: 0, assurance: 0, devise: "EUR" }; }
+  const est = estimer({ pays: code, type: ty.id, etat, annee, ...m, anneeReference: anneeMax });
+  const { cif, total, lignes } = est;
+
+  // Vérification de l'âge
+  const al = $("alerte");
+  const classe = { neuf: "ok", annee_manquante: "info", refusee: "bad", acceptee: "ok", limite_inconnue: "warn" };
+  al.className = "alert " + classe[est.age.statut];
+  al.textContent = phraseAgeTraduite(est, t);
+  $("calc").classList.toggle("dim", est.age.statut === "refusee");
+
+  $("lignes").replaceChildren(
+    ligne("CIF", t("calc.cifTitre"), texteCif(devise), cif, "cif"),
+    ligne("DD", t("calc.ddTitre", { taux: nombre(ty.dd) }), t("calc.ddTexte", { type: t(`types.${ty.id}`).toLocaleLowerCase(localeNombres()) }), lignes.dd),
+    ligne("RS", t("calc.rsTitre"), t("calc.rsTexte"), lignes.rs),
+    ligne("PCS", t("calc.pcsTitre"), t("calc.pcsTexte"), lignes.pcs),
+    ligne("PC", t(p.aes ? "calc.pcAesTitre" : "calc.pcTitre"), t(p.aes ? "calc.pcAesTexte" : "calc.pcTexte"), lignes.pc),
+    ligne("TVA", t("calc.tvaTitre", { taux: nombre(p.tva), note: p.tvaNote ? t(`pays.${code}.tvaNote`) : "" }), t("calc.tvaTexte"), lignes.tva)
+  );
+
+  $("total").textContent = fcfa(total);
+  phraseAvecGras($("l-pct"), "calc.soitPct", "pct", cif > 0 ? nombre(total / cif, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "—", "pct");
+  $("grand").textContent = fcfa(cif + total);
+  // Rappel dans la monnaie choisie (les taxes, elles, se paient en francs CFA).
+  const rappel = devise !== "XOF" && devise !== "XAF" && taux[devise];
+  $("total-eq").hidden = $("grand-eq").hidden = !rappel;
+  if (rappel) {
+    $("total-eq").textContent = t("calc.environ", { montant: isoler(enDevise(convertir(total, "XOF", devise, taux), devise)) });
+    $("grand-eq").textContent = t("calc.environ", { montant: isoler(enDevise(convertir(cif + total, "XOF", devise, taux), devise)) });
   }
 
-  function ligne(code, titre, explication, montant, cls){
-    var li=document.createElement("li"); if(cls) li.className=cls;
-    li.innerHTML='<span class="code">'+code+'</span><span class="lab"></span><span class="amt"></span>';
-    li.querySelector(".lab").textContent=titre;
-    var s=document.createElement("small"); s.textContent=explication; li.querySelector(".lab").appendChild(s);
-    li.querySelector(".amt").textContent=fcfa(montant);
+  $("docs").replaceChildren(...documentsTraduits(code, t).map(([titre, texte]) => {
+    const li = document.createElement("li");
+    const b = document.createElement("b"); b.textContent = titre;
+    const s = document.createElement("span"); s.textContent = texte;
+    li.append(b, s);
     return li;
-  }
+  }));
+}
 
-  function calculer(){
-    var p = PAYS[selP.value];
-    var t = TYPES.filter(function(x){ return x.id===selT.value; })[0];
-    var devise = radio("devise");
-    var etat = radio("etat");
-    var annee = parseInt($("annee").value,10);
+async function chargerTaux() {
+  try {
+    const r = await fetch("/api/taux", { headers: { accept: "application/json" } });
+    const j = r.ok ? await r.json() : null;
+    if (j && j.disponible) {
+      taux = tauxParEuro(j.taux);
+      infoTaux = { date: j.date, source: j.source, lienSource: /^https:\/\//.test(j.lienSource || "") ? j.lienSource : "", ancien: !!j.ancien };
+    }
+  } catch { /* hors ligne ou API absente : francs CFA et euro seulement */ }
+  tauxCharges = true;
+  remplirListes(); afficherTaux(); calculer();
+}
 
-    Array.prototype.forEach.call(document.querySelectorAll(".cur"), function(el){ el.textContent = devise==="EUR" ? "(€)" : "(FCFA)"; });
-    $("t-port").textContent = p.port;
-    $("cta-verif").href = "verification/?pays=" + encodeURIComponent(selP.value) + "&type=" + encodeURIComponent(t.id) + (annee ? "&annee=" + annee : "") + ($("prix").value.trim() ? "&prix=" + encodeURIComponent($("prix").value.trim()) + "&devise=" + devise : "");
-    $("l-grand").textContent = p.enclave ? "Coût total à l'arrivée" : "Coût total au port";
-    $("transit").hidden = !p.enclave;
-    $("transit").textContent = p.enclave ? "Pays sans accès à la mer : le véhicule débarque dans un port voisin (Abidjan, Lomé, Cotonou, Dakar, Tema…) puis rejoint "+p.port.replace("Bureau de douane de ","")+" par la route. Les frais de transit et de transport routier ne sont pas inclus." : "";
-
-    // Chaque ligne est arrondie au franc avant d'être additionnée : le total est la somme exacte des lignes affichées.
-    var est = estimer({ pays: selP.value, type: t.id, etat: etat, annee: annee, prix: montant("prix"), fret: montant("fret"), assurance: montant("assur"), devise: devise, anneeReference: anneeMax });
-    var cif = est.cif, dd = est.lignes.dd, rs = est.lignes.rs, pcs = est.lignes.pcs, pc = est.lignes.pc, tva = est.lignes.tva, total = est.total;
-
-    // Vérification de l'âge
-    var al = $("alerte");
-    var classe = { neuf:"ok", annee_manquante:"info", refusee:"bad", acceptee:"ok", limite_inconnue:"warn" };
-    al.className = "alert " + classe[est.age.statut];
-    al.textContent = phraseAge(est);
-    var refuse = est.age.statut === "refusee";
-    $("calc").classList.toggle("dim", refuse);
-
-    var ol=$("lignes"); ol.innerHTML="";
-    ol.appendChild(ligne("CIF","Valeur en douane","Prix + fret + assurance"+(devise==="EUR"?", converti en FCFA (1 € = 655,957 FCFA)":"")+". Toutes les taxes se calculent à partir de ce montant.",cif,"cif"));
-    ol.appendChild(ligne("DD","Droit de douane · "+t.dd+" %","La taxe principale. Son taux dépend du type de véhicule : "+t.nom.toLowerCase()+".",dd));
-    ol.appendChild(ligne("RS","Redevance statistique · 1 %","Finance le suivi des importations par la douane.",rs));
-    ol.appendChild(ligne("PCS","Prélèvement UEMOA · 1 %","Contribution à l'Union économique et monétaire ouest-africaine.",pcs));
-    ol.appendChild(ligne("PC",(p.aes?"Prélèvement communautaire":"Prélèvement CEDEAO")+" · 0,5 %",p.aes?"Ce pays a quitté la CEDEAO : ce prélèvement est remplacé par celui de l'Alliance des États du Sahel (AES). Taux à confirmer auprès des douanes.":"Contribution à la Communauté des États d'Afrique de l'Ouest.",pc));
-    ol.appendChild(ligne("TVA","TVA · "+p.tva+" %"+(p.tvaNote||""),"Calculée sur la valeur CIF plus toutes les taxes ci-dessus, pas seulement sur le prix. C'est pour ça qu'elle pèse lourd.",tva));
-
-    $("total").textContent = fcfa(total);
-    $("pct").textContent = cif>0 ? (total/cif*100).toFixed(1).replace(".",",")+" %" : "—";
-    $("grand").textContent = fcfa(cif+total);
-
-    var docs = est.documents;
-    var ul=$("docs"); ul.innerHTML="";
-    docs.forEach(function(d){ var li=document.createElement("li"); var b=document.createElement("b"); b.textContent=d[0]; var s=document.createElement("span"); s.textContent=d[1]; li.appendChild(b); li.appendChild(s); ul.appendChild(li); });
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll('input[name="devise"]'), function(r){
-    r.addEventListener("change", function(){ changerDevise(); calculer(); });
-  });
-  MONTANTS.forEach(function(id){ $(id).addEventListener("input", function(){ $("conv").hidden=true; }); });
-  var f=$("f");
-  f.addEventListener("input", calculer);
-  f.addEventListener("change", calculer);
-  f.addEventListener("submit", function(e){ e.preventDefault(); });
-  calculer();
-})();
+await demarrerLangue();
+remplirListes();
+devisePrec = selD.value;
+afficherTaux();
+selD.addEventListener("change", () => { changerDevise(); calculer(); });
+MONTANTS.forEach((id) => $(id).addEventListener("input", () => { $("conv").hidden = true; }));
+const f = $("f");
+f.addEventListener("input", (e) => { if (e.target !== selD) calculer(); });
+f.addEventListener("change", (e) => { if (e.target !== selD) calculer(); });
+f.addEventListener("submit", (e) => e.preventDefault());
+document.addEventListener("langue", () => { remplirListes(); afficherTaux(); calculer(); });
+calculer();
+chargerTaux();
 </script>
 <script src="/presence.js" defer></script>
 </body>

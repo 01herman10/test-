@@ -10,7 +10,8 @@
     "cf:deploy": "node scripts/construire-cloudflare.mjs && wrangler pages deploy"
   },
   "dependencies": {
-    "@netlify/blobs": "11.1.6"
+    "@netlify/blobs": "11.1.6",
+    "libphonenumber-js": "1.13.16"
   },
   "devDependencies": {
     "@netlify/functions": "6.0.3",

@@ -4,12 +4,18 @@ name = "douane-afrique"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
-# Base D1 qui remplace Netlify Blobs (demandes de vérification et visiteurs en direct).
-# database_id est donné par « npx wrangler d1 create douane-afrique ».
+# Base D1 qui remplace Netlify Blobs (demandes de vérification, visiteurs en direct, taux de change du jour).
 [[d1_databases]]
 binding = "DB"
 database_name = "douane-afrique"
 database_id = "b13a7c8a-4330-47a6-811b-d1a96ca7d017"
 
-# Le secret ADMIN_CLE (clé de l'espace /suivi/) ne s'écrit jamais ici :
-# il se règle avec « npx wrangler pages secret put ADMIN_CLE » ou dans le tableau de bord Cloudflare.
+[vars]
+# Adresse principale du site (sert à la connexion GitHub de l'espace admin).
+SITE_URL = "https://douane-afrique.pages.dev"
+# Identifiant PUBLIC de l'application OAuth GitHub de l'espace admin. Vide = l'espace admin reste sur Netlify.
+GITHUB_CLIENT_ID = ""
+
+# Secrets : jamais écrits ici, réglés avec « npx wrangler pages secret put <NOM> » ou dans le tableau de bord Cloudflare :
+#   ADMIN_CLE            clé de l'espace /suivi/
+#   GITHUB_CLIENT_SECRET secret de l'application OAuth GitHub de l'espace admin

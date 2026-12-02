@@ -3,6 +3,7 @@
 // La référence « ref » évite les doublons avec l'envoi du formulaire (functions/verification/merci/index.js).
 import { traiterDemande } from "../../douane/demandes.js";
 import { magasin } from "../../cloudflare/stockage.js";
+import { completerNumero } from "../../cloudflare/telephone.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAMPS = ["ref", "bot-field", "nom", "whatsapp", "email", "pays_destination", "pays_achat", "lien_annonce", "vehicule", "annee", "type", "prix", "message", "consentement"];
@@ -25,7 +26,7 @@ export async function onRequest({ request: req, env }) {
   if (!data.nom.trim() || !data.whatsapp.trim() || !data.vehicule.trim() || data.consentement !== "oui") {
     return Response.json({ erreur: "Champs obligatoires manquants." }, { status: 400 });
   }
-  const fiche = traiterDemande(data, { id: data.ref.toLowerCase(), recueLe: new Date().toISOString() });
+  const fiche = completerNumero(traiterDemande(data, { id: data.ref.toLowerCase(), recueLe: new Date().toISOString() }));
   fiche.source = "page";
   try {
     const nouveau = await magasin(env, "demandes").setSiNouveau(fiche.id, fiche);

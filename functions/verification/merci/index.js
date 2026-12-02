@@ -4,6 +4,7 @@
 // puis on affiche la page de remerciement. Les visites normales (GET) reçoivent la page telle quelle.
 import { traiterDemande } from "../../../douane/demandes.js";
 import { magasin } from "../../../cloudflare/stockage.js";
+import { completerNumero } from "../../../cloudflare/telephone.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAMPS = ["ref", "bot-field", "nom", "whatsapp", "email", "pays_destination", "pays_achat", "lien_annonce", "vehicule", "annee", "type", "prix", "message", "consentement"];
@@ -26,7 +27,7 @@ export async function onRequestPost({ request: req, env }) {
   if (data["bot-field"]) return merci(req);
   if (!data.nom.trim() || !data.whatsapp.trim() || !data.vehicule.trim() || data.consentement !== "oui") return merci(req);
   const id = UUID.test(data.ref) ? data.ref.toLowerCase() : crypto.randomUUID();
-  const fiche = traiterDemande(data, { id, recueLe: new Date().toISOString() });
+  const fiche = completerNumero(traiterDemande(data, { id, recueLe: new Date().toISOString() }));
   fiche.source = "formulaire";
   try {
     await magasin(env, "demandes").setSiNouveau(id, fiche);

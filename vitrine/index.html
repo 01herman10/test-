@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vitrine Douane Afrique</title>
+<title data-i18n="vitrine.titrePage">Vitrine Douane Afrique</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="lib/swiper/swiper-bundle.min.css">
@@ -37,27 +37,34 @@
 .gal a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.top{align-items:center}
+select.langue{width:auto;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-inline-start:auto}
+select.langue:empty{display:none}
+:root:lang(ar){--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--f-display:"IBM Plex Sans Arabic",system-ui,sans-serif}
+:root:lang(ar) .eyebrow{letter-spacing:0;text-transform:none;font-family:var(--f-body)}
+/* Écriture de droite à gauche : la balance passe à gauche, le texte reste lisible à droite */
+[dir="rtl"] .hero .balance{right:auto;left:0;transform:scaleX(-1)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="top"><a href="../">← Calculateur de douane</a><a href="../verification/">Faire vérifier mon véhicule</a></nav>
+  <nav class="top"><a href="../" data-i18n="commun.retourCalculateur">← Calculateur de douane</a><a href="../verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a><select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select></nav>
 
   <section class="hero" aria-labelledby="accroche">
     <img class="balance" src="img/balance.jpg" alt="" width="740" height="576">
     <div class="texte">
-      <div class="eyebrow">Dédouanement · Zone UEMOA</div>
-      <h1 id="accroche">Avant d'importer, pesez le vrai prix.</h1>
-      <p id="sous-titre">Droits de douane, TVA, prélèvements : sachez exactement ce que vous paierez, avant que votre véhicule n'arrive au port.</p>
+      <div class="eyebrow" data-i18n="vitrine.eyebrow">Dédouanement · Zone UEMOA</div>
+      <h1 id="accroche" data-i18n="vitrine.accroche">Avant d'importer, pesez le vrai prix.</h1>
+      <p id="sous-titre" data-i18n="vitrine.sousTitre">Droits de douane, TVA, prélèvements : sachez exactement ce que vous paierez, avant que votre véhicule n'arrive au port.</p>
       <div class="actions">
-        <a class="btn" href="../">Calculer mes frais</a>
-        <a class="btn sec" href="../verification/">Faire vérifier mon véhicule</a>
-        <a class="btn sec" href="#galerie">Voir la vitrine</a>
+        <a class="btn" href="../" data-i18n="vitrine.calculer">Calculer mes frais</a>
+        <a class="btn sec" href="../verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a>
+        <a class="btn sec" href="#galerie" data-i18n="vitrine.voir">Voir la vitrine</a>
       </div>
     </div>
   </section>
 
-  <p class="msg info" id="etat">Chargement de la vitrine…</p>
+  <p class="msg info" id="etat" data-i18n="vitrine.chargement">Chargement de la vitrine…</p>
   <div class="swiper" id="diapo" hidden>
     <div class="swiper-wrapper" id="slides"></div>
     <div class="swiper-pagination"></div>
@@ -65,7 +72,7 @@
     <div class="swiper-button-next"></div>
   </div>
   <section class="card" id="galerie" hidden>
-    <h2 id="titre">Notre vitrine</h2>
+    <h2 id="titre" data-i18n="vitrine.titreGalerie">Notre vitrine</h2>
     <div class="gal" id="gal"></div>
   </section>
 </div>
@@ -73,18 +80,29 @@
 <script src="lib/swiper/swiper-bundle.min.js"></script>
 <script type="module">
 import PhotoSwipeLightbox from "./lib/photoswipe/photoswipe-lightbox.esm.min.js";
+import { demarrerLangue, langue, t } from "/i18n/i18n.js";
 
 const etat = document.getElementById("etat");
 function el(tag, attrs, text){ const e=document.createElement(tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(text) e.textContent=text; return e; }
+
+await demarrerLangue();
+let textesAdmin = {};
+// Les textes écrits dans l'espace admin sont en français : ils remplacent les textes par défaut en français seulement.
+function textesVitrine(){
+  if(langue() !== "fr") return;
+  if(textesAdmin.accroche) document.getElementById("accroche").textContent = textesAdmin.accroche;
+  if(textesAdmin.sous_titre) document.getElementById("sous-titre").textContent = textesAdmin.sous_titre;
+  if(textesAdmin.titre) document.getElementById("titre").textContent = textesAdmin.titre;
+}
+document.addEventListener("langue", textesVitrine);
 
 try {
   const r = await fetch("../photos/photos.json", {cache:"no-cache"});
   if(!r.ok) throw new Error("HTTP "+r.status);
   const data = await r.json();
   const photos = (data.photos || []).filter(p => p && p.image);
-  if(data.accroche) document.getElementById("accroche").textContent = data.accroche;
-  if(data.sous_titre) document.getElementById("sous-titre").textContent = data.sous_titre;
-  if(data.titre) document.getElementById("titre").textContent = data.titre;
+  textesAdmin = data;
+  textesVitrine();
   if(!photos.length){ etat.hidden = true; document.querySelector('.hero a[href="#galerie"]').hidden = true; }
   else {
     etat.hidden = true;
@@ -111,7 +129,8 @@ try {
   }
 } catch(e) {
   etat.className = "msg bad";
-  etat.textContent = "Impossible de charger les photos (" + e.message + "). Vérifiez que le fichier photos/photos.json existe.";
+  etat.removeAttribute("data-i18n");
+  etat.textContent = t("vitrine.erreur", { erreur: e.message });
 }
 </script>
 <script src="/presence.js" defer></script>

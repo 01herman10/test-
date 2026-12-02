@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>Faire vérifier mon véhicule</title>
-<meta name="description" content="Avant d'acheter une voiture en Europe pour l'Afrique de l'Ouest, faites vérifier qu'elle pourra entrer dans le pays et ce qu'elle vous coûtera vraiment à l'arrivée.">
+<title data-i18n="verif.titrePage">Faire vérifier mon véhicule</title>
+<meta name="description" content="Avant d'acheter une voiture à l'étranger pour l'Afrique de l'Ouest, faites vérifier qu'elle pourra entrer dans le pays et ce qu'elle vous coûtera vraiment à l'arrivée." data-i18n-attr="content:verif.description">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -56,6 +56,12 @@ form{display:flex;flex-direction:column;gap:14px}
 @media (max-width:460px){.row{grid-template-columns:1fr}}
 label{font-weight:500;font-size:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 label small{font-weight:400;color:var(--muted)}
+label > span:first-child small{display:block}
+nav.top{align-items:center}
+select.langue{width:auto;font-size:14px;padding:6px 10px;background:var(--surface);margin-inline-start:auto}
+select.langue:empty{display:none}
+:root:lang(ar){--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--f-display:"IBM Plex Sans Arabic",system-ui,sans-serif}
+:root:lang(ar) .eyebrow{letter-spacing:0;text-transform:none;font-family:var(--f-body)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
 textarea{min-height:90px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -63,134 +69,147 @@ label.case{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;fo
 label.case input{width:auto;margin-top:3px}
 button{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:10px;padding:14px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
 .fine{font-size:13px;color:var(--muted);margin:0;max-width:75ch}
-.cache{position:absolute;left:-9999px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="top"><a href="../">← Calculateur de douane</a><a href="../vitrine/">Notre vitrine</a></nav>
+  <nav class="top"><a href="../" data-i18n="commun.retourCalculateur">← Calculateur de douane</a><a href="../vitrine/" data-i18n="commun.vitrine">Notre vitrine</a><select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select></nav>
 
   <header>
-    <div class="eyebrow">Vérification avant achat · Zone UEMOA</div>
-    <h1>Avant d'acheter, faites vérifier votre véhicule.</h1>
-    <p class="lead">Vous achetez une voiture en Europe pour l'Afrique de l'Ouest ? Nous vérifions qu'elle pourra entrer dans le pays et ce qu'elle vous coûtera vraiment à l'arrivée, avant que vous payiez.</p>
+    <div class="eyebrow" data-i18n="verif.eyebrow">Vérification avant achat · Zone UEMOA</div>
+    <h1 data-i18n="verif.titre">Avant d'acheter, faites vérifier votre véhicule.</h1>
+    <p class="lead" data-i18n="verif.intro">Vous achetez une voiture à l'étranger pour l'Afrique de l'Ouest ? Nous vérifions qu'elle pourra entrer dans le pays et ce qu'elle vous coûtera vraiment à l'arrivée, avant que vous payiez.</p>
   </header>
 
   <div class="grid">
     <section class="card" aria-labelledby="t-verif">
-      <h2 id="t-verif">Ce que nous vérifions</h2>
+      <h2 id="t-verif" data-i18n="verif.ceQueNousVerifions">Ce que nous vérifions</h2>
       <ol class="points">
-        <li><span class="n">01</span><div><b>La limite d'âge du pays</b><span class="t">Un véhicule trop ancien peut être refusé au port. Nous vérifions la règle du pays de destination pour votre type de véhicule.</span></div></li>
-        <li><span class="n">02</span><div><b>Le coût total à l'arrivée</b><span class="t">Droits de douane, TVA, prélèvements communautaires, fret et assurance : le vrai prix, pas seulement celui de l'annonce.</span></div></li>
-        <li><span class="n">03</span><div><b>Les papiers</b><span class="t">Carte grise, facture, certificat de cession, connaissement : ce qu'il faut réunir, et ce qui doit vous alerter.</span></div></li>
-        <li><span class="n">04</span><div><b>Les signaux d'alerte de l'annonce</b><span class="t">Prix trop bas, kilométrage incohérent, vendeur pressé : les pièges les plus courants.</span></div></li>
+        <li><span class="n">01</span><div><b data-i18n="verif.point1Titre">La limite d'âge du pays</b><span class="t" data-i18n="verif.point1">Un véhicule trop ancien peut être refusé au port. Nous vérifions la règle du pays de destination pour votre type de véhicule.</span></div></li>
+        <li><span class="n">02</span><div><b data-i18n="verif.point2Titre">Le coût total à l'arrivée</b><span class="t" data-i18n="verif.point2">Droits de douane, TVA, prélèvements communautaires, fret et assurance : le vrai prix, pas seulement celui de l'annonce.</span></div></li>
+        <li><span class="n">03</span><div><b data-i18n="verif.point3Titre">Les papiers</b><span class="t" data-i18n="verif.point3">Carte grise, facture, certificat de cession, connaissement : ce qu'il faut réunir, et ce qui doit vous alerter.</span></div></li>
+        <li><span class="n">04</span><div><b data-i18n="verif.point4Titre">Les signaux d'alerte de l'annonce</b><span class="t" data-i18n="verif.point4">Prix trop bas, kilométrage incohérent, vendeur pressé : les pièges les plus courants.</span></div></li>
       </ol>
-      <h2>Comment ça marche</h2>
+      <h2 data-i18n="verif.commentCaMarche">Comment ça marche</h2>
       <div class="etapes">
-        <div class="etape"><b>1. Vous envoyez l'annonce</b>Le lien et quelques informations, avec le formulaire.</div>
-        <div class="etape"><b>2. Nous vous recontactons</b>Sous 48 h, sur WhatsApp, avec le tarif de la vérification.</div>
-        <div class="etape"><b>3. Vous recevez le rapport</b>Un PDF clair : entrée possible ou non, coût total, papiers à demander.</div>
+        <div class="etape"><b data-i18n="verif.etape1Titre">1. Vous envoyez l'annonce</b><span data-i18n="verif.etape1">Le lien et quelques informations, avec le formulaire.</span></div>
+        <div class="etape"><b data-i18n="verif.etape2Titre">2. Nous vous recontactons</b><span data-i18n="verif.etape2">Sous 48 h, sur WhatsApp, avec le tarif de la vérification.</span></div>
+        <div class="etape"><b data-i18n="verif.etape3Titre">3. Vous recevez le rapport</b><span data-i18n="verif.etape3">Un PDF clair : entrée possible ou non, coût total, papiers à demander.</span></div>
       </div>
-      <p class="tarif">Service en lancement : envoyer une demande est gratuit et sans engagement. Le tarif vous est annoncé avant toute prestation.</p>
+      <p class="tarif" data-i18n="verif.tarif">Service en lancement : envoyer une demande est gratuit et sans engagement. Le tarif vous est annoncé avant toute prestation.</p>
     </section>
 
     <section class="card" aria-labelledby="t-form">
-      <h2 id="t-form">Demander une vérification</h2>
+      <h2 id="t-form" data-i18n="verif.demander">Demander une vérification</h2>
       <form name="verification" method="POST" action="/verification/merci/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="subject" value="Nouvelle demande de vérification (%{submissionId})">
         <input type="hidden" name="ref" id="ref">
         <p class="cache"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label>Votre nom<input type="text" name="nom" id="nom" autocomplete="name" required></label>
+        <label><span data-i18n="verif.nom">Votre nom</span><input type="text" name="nom" id="nom" autocomplete="name" required></label>
         <div class="row">
-          <label>WhatsApp <small>commencez par l'indicatif du pays : +225 Côte d'Ivoire, +221 Sénégal, +33 France…</small><input type="tel" name="whatsapp" id="whatsapp" autocomplete="tel" placeholder="+…" required></label>
-          <label>E-mail <small>facultatif</small><input type="email" name="email" id="email" autocomplete="email"></label>
+          <label><span><span data-i18n="verif.whatsapp">WhatsApp</span> <small data-i18n="verif.whatsappAide">commencez par l'indicatif du pays : +225 Côte d'Ivoire, +221 Sénégal, +33 France…</small></span><input type="tel" name="whatsapp" id="whatsapp" autocomplete="tel" placeholder="+…" required dir="ltr"></label>
+          <label><span><span data-i18n="verif.email">E-mail</span> <small data-i18n="verif.facultatif">facultatif</small></span><input type="email" name="email" id="email" autocomplete="email" dir="ltr"></label>
         </div>
         <div class="row">
-          <label>Pays de destination
+          <label><span data-i18n="verif.paysDestination">Pays de destination</span>
             <select name="pays_destination" id="pays_destination" required>
-              <option value="">Choisir…</option>
-              <option value="BJ">Bénin</option><option value="BF">Burkina Faso</option><option value="CI">Côte d'Ivoire</option>
-              <option value="GW">Guinée-Bissau</option><option value="ML">Mali</option><option value="NE">Niger</option>
-              <option value="SN">Sénégal</option><option value="TG">Togo</option><option value="autre">Autre pays</option>
+              <option value="" data-i18n="verif.choisir">Choisir…</option>
+              <option value="BJ" data-i18n="pays.BJ.nom">Bénin</option><option value="BF" data-i18n="pays.BF.nom">Burkina Faso</option><option value="CI" data-i18n="pays.CI.nom">Côte d'Ivoire</option>
+              <option value="GW" data-i18n="pays.GW.nom">Guinée-Bissau</option><option value="ML" data-i18n="pays.ML.nom">Mali</option><option value="NE" data-i18n="pays.NE.nom">Niger</option>
+              <option value="SN" data-i18n="pays.SN.nom">Sénégal</option><option value="TG" data-i18n="pays.TG.nom">Togo</option><option value="autre" data-i18n="verif.autrePays">Autre pays</option>
             </select>
           </label>
-          <label>Le véhicule se trouve en
+          <label><span data-i18n="verif.vehiculeSeTrouve">Le véhicule se trouve en</span>
             <select name="pays_achat" id="pays_achat" required>
-              <option value="">Choisir…</option>
-              <option>France</option><option>Belgique</option><option>Allemagne</option><option>Pays-Bas</option>
-              <option>Italie</option><option>Espagne</option><option>Canada</option><option>États-Unis</option><option>Autre</option>
+              <option value="" data-i18n="verif.choisir">Choisir…</option>
+              <option value="France" data-i18n="verif.paysAchat.France">France</option><option value="Belgique" data-i18n="verif.paysAchat.Belgique">Belgique</option><option value="Allemagne" data-i18n="verif.paysAchat.Allemagne">Allemagne</option><option value="Pays-Bas" data-i18n="verif.paysAchat.Pays-Bas">Pays-Bas</option>
+              <option value="Italie" data-i18n="verif.paysAchat.Italie">Italie</option><option value="Espagne" data-i18n="verif.paysAchat.Espagne">Espagne</option><option value="Canada" data-i18n="verif.paysAchat.Canada">Canada</option><option value="États-Unis" data-i18n="verif.paysAchat.États-Unis">États-Unis</option>
+              <option value="Chine" data-i18n="verif.paysAchat.Chine">Chine</option><option value="Émirats arabes unis" data-i18n="verif.paysAchat.Émirats arabes unis">Émirats arabes unis</option><option value="Nigeria" data-i18n="verif.paysAchat.Nigeria">Nigeria</option><option value="Ghana" data-i18n="verif.paysAchat.Ghana">Ghana</option><option value="Maroc" data-i18n="verif.paysAchat.Maroc">Maroc</option>
+              <option value="Autre" data-i18n="verif.paysAchat.Autre">Autre</option>
             </select>
           </label>
         </div>
-        <label>Lien de l'annonce <small>Leboncoin, La Centrale, AutoScout24, Mobile.de…</small><input type="url" name="lien_annonce" id="lien_annonce" placeholder="https://"></label>
+        <label><span><span data-i18n="verif.lienAnnonce">Lien de l'annonce</span> <small data-i18n="verif.lienAide">Leboncoin, La Centrale, AutoScout24, Mobile.de…</small></span><input type="url" name="lien_annonce" id="lien_annonce" placeholder="https://" dir="ltr"></label>
         <div class="row">
-          <label>Marque et modèle<input type="text" name="vehicule" id="vehicule" placeholder="ex. Toyota Corolla" required></label>
-          <label>Année de fabrication<input type="number" name="annee" id="annee" inputmode="numeric" min="1980" max="2030" required></label>
+          <label><span data-i18n="verif.marqueModele">Marque et modèle</span><input type="text" name="vehicule" id="vehicule" placeholder="ex. Toyota Corolla" data-i18n-attr="placeholder:verif.marqueExemple" required></label>
+          <label><span data-i18n="calc.annee">Année de fabrication</span><input type="number" name="annee" id="annee" inputmode="numeric" min="1980" max="2030" required></label>
         </div>
         <div class="row">
-          <label>Type de véhicule
+          <label><span data-i18n="calc.typeVehicule">Type de véhicule</span>
             <select name="type" id="type">
-              <option value="voiture">Voiture particulière</option><option value="suv">SUV / 4x4</option><option value="pickup">Pick-up</option>
-              <option value="taxi">Taxi</option><option value="moto">Moto</option><option value="bus">Bus / minibus</option>
-              <option value="camion">Camion</option><option value="autre">Autre</option>
+              <option value="voiture" data-i18n="types.voiture">Voiture particulière</option><option value="suv" data-i18n="types.suv">SUV / 4x4</option><option value="pickup" data-i18n="types.pickup">Pick-up</option>
+              <option value="taxi" data-i18n="types.taxi">Taxi</option><option value="moto" data-i18n="types.moto">Moto</option><option value="bus" data-i18n="types.bus">Bus / minibus</option>
+              <option value="camion" data-i18n="types.camion">Camion</option><option value="autre" data-i18n="types.autre">Autre</option>
             </select>
           </label>
-          <label>Prix demandé <small>en euros ou en FCFA</small><input type="text" name="prix" id="prix" inputmode="decimal" placeholder="ex. 5 000 €"></label>
+          <label><span><span data-i18n="verif.prixDemande">Prix demandé</span> <small data-i18n="verif.prixAide">avec la monnaie : €, FCFA…</small></span><input type="text" name="prix" id="prix" inputmode="decimal" placeholder="ex. 5 000 €" data-i18n-attr="placeholder:verif.prixExemple"></label>
         </div>
-        <label>Votre question <small>facultatif</small><textarea name="message" id="message" placeholder="Ce qui vous inquiète, vos délais, etc."></textarea></label>
-        <label class="case"><input type="checkbox" name="consentement" value="oui" required>J'accepte d'être recontacté sur WhatsApp au sujet de cette demande. Mes informations ne servent qu'à cela.</label>
-        <button type="submit">Envoyer ma demande</button>
+        <label><span><span data-i18n="verif.question">Votre question</span> <small data-i18n="verif.facultatif">facultatif</small></span><textarea name="message" id="message" placeholder="Ce qui vous inquiète, vos délais, etc." data-i18n-attr="placeholder:verif.questionExemple"></textarea></label>
+        <label class="case"><input type="checkbox" name="consentement" value="oui" required><span data-i18n="verif.consentement">J'accepte d'être recontacté sur WhatsApp au sujet de cette demande. Mes informations ne servent qu'à cela.</span></label>
+        <button type="submit" data-i18n="verif.envoyer">Envoyer ma demande</button>
       </form>
     </section>
   </div>
 
-  <p class="fine">Les vérifications s'appuient sur le tarif commun de l'UEMOA et sur les règles connues de chaque pays ; les taux et limites d'âge sont confirmés auprès des douanes ou d'un transitaire agréé pour chaque rapport. Nous ne vendons pas de véhicules et ne demandons jamais de paiement avant d'avoir annoncé le tarif.</p>
+  <p class="fine" data-i18n="verif.fine">Les vérifications s'appuient sur le tarif commun de l'UEMOA et sur les règles connues de chaque pays ; les taux et limites d'âge sont confirmés auprès des douanes ou d'un transitaire agréé pour chaque rapport. Nous ne vendons pas de véhicules et ne demandons jamais de paiement avant d'avoir annoncé le tarif.</p>
 </div>
-<script>
+<script type="module">
+import { demarrerLangue, t } from "/i18n/i18n.js";
+
 // Préremplit le formulaire quand on arrive depuis le calculateur (?pays=CI&annee=2018&type=voiture&prix=5000&devise=EUR)
-(function(){
-  var q = new URLSearchParams(location.search);
-  function mettre(id, v){ var el = document.getElementById(id); if (!el || !v) return;
-    if (el.tagName === "SELECT" && !Array.prototype.some.call(el.options, function(o){ return o.value === v; })) return;
-    el.value = v; }
-  mettre("pays_destination", q.get("pays"));
-  mettre("annee", q.get("annee"));
-  mettre("type", q.get("type"));
-  if (q.get("prix")) mettre("prix", q.get("prix") + (q.get("devise") === "XOF" ? " FCFA" : " €"));
+const q = new URLSearchParams(location.search);
+function mettre(id, v) {
+  const el = document.getElementById(id);
+  if (!el || !v) return;
+  if (el.tagName === "SELECT" && !Array.prototype.some.call(el.options, (o) => o.value === v)) return;
+  el.value = v;
+}
+mettre("pays_destination", q.get("pays"));
+mettre("annee", q.get("annee"));
+mettre("type", q.get("type"));
+if (q.get("prix")) mettre("prix", q.get("prix") + (q.get("devise") === "XOF" ? " FCFA" : " €"));
 
-  // WhatsApp : l'indicatif du pays est obligatoire, sinon le bouton WhatsApp du suivi ne peut pas ouvrir la discussion.
-  var INDICATIFS = { BJ: ["+229", "le Bénin"], BF: ["+226", "le Burkina Faso"], CI: ["+225", "la Côte d'Ivoire"], GW: ["+245", "la Guinée-Bissau"],
-    ML: ["+223", "le Mali"], NE: ["+227", "le Niger"], SN: ["+221", "le Sénégal"], TG: ["+228", "le Togo"] };
-  var wa = document.getElementById("whatsapp"), dest = document.getElementById("pays_destination");
-  function exemple() { var c = INDICATIFS[dest.value]; return c ? c[0] + " pour " + c[1] + ", ou +33 si vous êtes en France" : "+225 pour la Côte d'Ivoire ou +33 pour la France"; }
-  function verifierWhatsApp() {
-    var v = wa.value.trim(), chiffres = v.replace(/\D/g, "");
-    var ok = !v || (/^(\+|00)/.test(v) && chiffres.length >= 8);
-    wa.setCustomValidity(ok ? "" : "Ajoutez l'indicatif du pays au début du numéro, par exemple " + exemple() + ".");
-  }
-  function placeholderWhatsApp() { wa.placeholder = (INDICATIFS[dest.value] ? INDICATIFS[dest.value][0] : "+") + " …"; }
-  wa.addEventListener("input", verifierWhatsApp);
-  dest.addEventListener("change", function () { placeholderWhatsApp(); verifierWhatsApp(); });
-  placeholderWhatsApp();
+// WhatsApp : l'indicatif du pays est obligatoire, sinon le bouton WhatsApp du suivi ne peut pas ouvrir la discussion.
+const INDICATIFS = { BJ: "+229", BF: "+226", CI: "+225", GW: "+245", ML: "+223", NE: "+227", SN: "+221", TG: "+228" };
+const wa = document.getElementById("whatsapp"), dest = document.getElementById("pays_destination");
+function exemple() {
+  const c = INDICATIFS[dest.value];
+  return c ? t("verif.exemplePays", { indicatif: c, pays: t(`pays.${dest.value}.nom`) }) : t("verif.exempleDefaut");
+}
+function verifierWhatsApp() {
+  const v = wa.value.trim(), chiffres = v.replace(/\D/g, "");
+  const ok = !v || (/^(\+|00)/.test(v) && chiffres.length >= 8);
+  wa.setCustomValidity(ok ? "" : t("verif.indicatifManquant", { exemple: exemple() }));
+}
+function placeholderWhatsApp() { wa.placeholder = (INDICATIFS[dest.value] || "+") + " …"; }
+wa.addEventListener("input", verifierWhatsApp);
+dest.addEventListener("change", () => { placeholderWhatsApp(); verifierWhatsApp(); });
+document.addEventListener("langue", verifierWhatsApp);
+placeholderWhatsApp();
 
-  // À l'envoi : la demande part d'abord directement à l'API (rangée même si le filtre anti-spam se trompe),
-  // puis le formulaire est envoyé normalement à Netlify Forms. La même référence évite les doublons.
-  var form = document.querySelector('form[name="verification"]');
-  form.addEventListener("submit", function (e) {
-    if (form.dataset.envoye) return;
-    e.preventDefault();
-    var ref = document.getElementById("ref");
-    if (!ref.value) ref.value = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }));
-    var champs = {};
-    new FormData(form).forEach(function (v, k) { champs[k] = String(v); });
-    var bouton = form.querySelector("button[type=submit]"); bouton.disabled = true; bouton.textContent = "Envoi…";
-    var fini = false;
-    function suite() { if (fini) return; fini = true; form.dataset.envoye = "1"; form.submit(); }
-    fetch("/api/verification", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(champs), keepalive: true })
-      .catch(function () {}).then(suite);
-    setTimeout(suite, 4000);
-  });
-})();
+// À l'envoi : la demande part d'abord directement à l'API (rangée même si un filtre anti-spam se trompe),
+// puis le formulaire est envoyé normalement. La même référence évite les doublons.
+const form = document.querySelector('form[name="verification"]');
+form.addEventListener("submit", (e) => {
+  if (form.dataset.envoye) return;
+  e.preventDefault();
+  const ref = document.getElementById("ref");
+  if (!ref.value) ref.value = crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () => (Math.random() * 16 | 0).toString(16));
+  const champs = {};
+  new FormData(form).forEach((v, k) => { champs[k] = String(v); });
+  const bouton = form.querySelector("button[type=submit]");
+  bouton.disabled = true;
+  bouton.textContent = t("verif.envoi");
+  let fini = false;
+  const suite = () => { if (fini) return; fini = true; form.dataset.envoye = "1"; form.submit(); };
+  fetch("/api/verification", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(champs), keepalive: true })
+    .catch(() => {}).then(suite);
+  setTimeout(suite, 4000);
+});
+
+await demarrerLangue();
+verifierWhatsApp();
 </script>
 <script src="/presence.js" defer></script>
 </body>

@@ -1,0 +1,40 @@
+# Met le site en ligne sur Cloudflare Pages à chaque envoi sur GitHub, après les tests.
+#   - branche main : adresse principale https://douane-afrique.pages.dev
+#   - autres branches : adresse d'essai https://<branche>.douane-afrique.pages.dev
+# Réglages GitHub nécessaires (Settings → Secrets and variables → Actions) :
+#   CLOUDFLARE_API_TOKEN (jeton Cloudflare « Cloudflare Pages : Edit ») et CLOUDFLARE_ACCOUNT_ID.
+# Tant qu'ils manquent, la mise en ligne est simplement sautée.
+name: Mise en ligne Cloudflare
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Installation (versions fixées par package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: Tests (règles, langues, monnaies, demandes)
+        run: npm test
+      - name: Mise en ligne
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: npm run cf:build && npx wrangler pages deploy --branch "$GITHUB_REF_NAME"
+      - name: Réglages manquants
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN ou CLOUDFLARE_ACCOUNT_ID manquant dans les secrets GitHub : mise en ligne sautée."

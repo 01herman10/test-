@@ -1,7 +1,7 @@
 // Stockage Cloudflare D1 (remplace Netlify Blobs) : une table par magasin, chaque fiche rangée en JSON.
 // La base est reliée au projet sous le nom « DB » (voir wrangler.toml) ; tables créées par cloudflare/schema.sql.
 
-const TABLES = { demandes: "demandes", presence: "presence" };
+const TABLES = { demandes: "demandes", presence: "presence", taux: "taux" };
 
 export function magasin(env, nom) {
   const table = TABLES[nom];
