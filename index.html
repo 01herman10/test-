@@ -12,7 +12,8 @@
 /* Page d'accueil (vitrine) : la balance de la douane en fond, la phrase d'accroche par-dessus */
 .hero{position:relative;overflow:hidden;border-radius:16px;min-height:420px;display:flex;align-items:center;
   background:linear-gradient(180deg,#121318 0%,#04202c 55%,#002a3a 100%);color:#F4F7F6}
-.hero .balance{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:center;pointer-events:none;
+.hero .balance{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:center;
+  --miroir:1;transform-origin:50% 14%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
 .hero .texte{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;padding:36px 28px;max-width:540px}
 .hero .eyebrow{color:#F2C230}
@@ -29,7 +30,7 @@
 
 /* Logo : la balance qui pèse quand on entre dans le calculateur (CSS seulement, sans bibliothèque) */
 .marque{display:flex;align-items:center;gap:10px;color:#F2C230;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.02em}
-.logo-balance{width:52px;height:52px;flex:none;overflow:visible;view-transition-name:logo-balance}
+.logo-balance{width:52px;height:52px;flex:none;overflow:visible;view-transition-name:logo-balance;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .logo-balance .fleau,.logo-balance .plateau{transform-box:view-box}
 .logo-balance .fleau{transform-origin:32px 18px}
 .pese .fleau{animation:fleau .85s ease-in-out both}
@@ -39,13 +40,16 @@
 @keyframes fleau{0%{transform:rotate(0)}25%{transform:rotate(-10deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
 @keyframes plateau-gauche{0%{transform:translateY(0)}25%{transform:translateY(3.8px)}55%{transform:translateY(-3.1px)}80%{transform:translateY(1.2px)}100%{transform:translateY(0)}}
 @keyframes plateau-droit{0%{transform:translateY(0)}25%{transform:translateY(-3.8px)}55%{transform:translateY(3.1px)}80%{transform:translateY(-1.2px)}100%{transform:translateY(0)}}
+/* La grande photo de balance pèse aussi : elle se balance autour de son pivot, à gauche puis à droite. */
+.hero .balance.pese{animation:photo-pese .85s ease-in-out both}
+@keyframes photo-pese{0%{transform:scaleX(var(--miroir)) rotate(0)}25%{transform:scaleX(var(--miroir)) rotate(-2.5deg)}55%{transform:scaleX(var(--miroir)) rotate(2deg)}80%{transform:scaleX(var(--miroir)) rotate(-.8deg)}100%{transform:scaleX(var(--miroir)) rotate(0)}}
 /* Passage en douceur vers le calculateur : transition du navigateur quand il sait la faire, sinon fondu simple. */
 @view-transition{navigation:auto}
 body{transition:opacity .2s ease-out}
 .sortie body{opacity:0}
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
-  .pese .fleau,.pese .plateau{animation:none}
+  .pese .fleau,.pese .plateau,.hero .balance.pese{animation:none}
   body{transition:none}
 }
 
@@ -65,7 +69,7 @@ select.langue:empty{display:none}
 :root:lang(ar){--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--f-display:"IBM Plex Sans Arabic",system-ui,sans-serif}
 :root:lang(ar) .eyebrow{letter-spacing:0;text-transform:none;font-family:var(--f-body)}
 /* Écriture de droite à gauche : la balance passe à gauche, le texte reste lisible à droite */
-[dir="rtl"] .hero .balance{right:auto;left:0;transform:scaleX(-1)}
+[dir="rtl"] .hero .balance{right:auto;left:0;--miroir:-1;transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -111,19 +115,34 @@ select.langue:empty{display:none}
 </div>
 
 <script>
-// Entrée dans le calculateur : la balance pèse (~0,85 s), puis la page passe en douceur.
-// « Réduire les animations » activé, ou clic pour ouvrir un nouvel onglet : on va directement à la page.
+// La balance pèse (~0,85 s) : le petit logo ET la grande photo.
+//   - toucher ou cliquer la balance (logo ou photo) : elle pèse, la page ne change pas ;
+//   - bouton pour entrer dans le calculateur : elle pèse, puis la page passe en douceur.
+// « Réduire les animations » activé, ou clic pour ouvrir un nouvel onglet : on va directement à la page, sans animation.
 (function () {
   var reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
   var transitionNavigateur = "PageRevealEvent" in window; // transition de page native (Chrome, Edge, Safari récents)
+  var balances = [document.querySelector(".logo-balance"), document.querySelector(".hero .balance")].filter(Boolean);
+  var depart = false;
+
+  // Relance l'animation, même si elle tournait déjà (on retire la classe, le navigateur l'oublie, on la remet).
+  function peser() {
+    balances.forEach(function (b) { b.classList.remove("pese"); });
+    void document.documentElement.getBoundingClientRect();
+    balances.forEach(function (b) { b.classList.add("pese"); });
+  }
+
+  balances.forEach(function (b) {
+    b.addEventListener("click", function () { if (!reduit.matches && !depart) peser(); });
+  });
+
   document.querySelectorAll("a[data-entrer]").forEach(function (lien) {
     lien.addEventListener("click", function (e) {
-      if (reduit.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var logo = document.querySelector(".logo-balance");
-      if (!logo) return;
+      if (reduit.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !balances.length) return;
       e.preventDefault();
-      if (logo.classList.contains("pese")) return;
-      logo.classList.add("pese");
+      if (depart) return;
+      depart = true;
+      peser();
       if (!transitionNavigateur) {
         setTimeout(function () { document.documentElement.classList.add("sortie"); }, 650);
         try { sessionStorage.setItem("douane-entree", "1"); } catch (x) {}
@@ -131,11 +150,12 @@ select.langue:empty{display:none}
       setTimeout(function () { location.href = lien.href; }, 850);
     });
   });
+
   // Retour arrière (page gardée en mémoire par le navigateur) : on remet la page dans son état normal.
   window.addEventListener("pageshow", function () {
+    depart = false;
     document.documentElement.classList.remove("sortie");
-    var logo = document.querySelector(".logo-balance");
-    if (logo) logo.classList.remove("pese");
+    balances.forEach(function (b) { b.classList.remove("pese"); });
   });
 })();
 </script>
