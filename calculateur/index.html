@@ -3,10 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>
-// Arrivée depuis la vitrine sur un navigateur sans transition de page native : simple fondu d'entrée.
-try { if (sessionStorage.getItem("douane-entree")) { sessionStorage.removeItem("douane-entree"); document.documentElement.classList.add("entree-douce"); } } catch (e) {}
-</script>
 </head>
 <body style="margin:0">
 <title data-i18n="calc.titrePage">Calculateur Douane Véhicule</title>
@@ -104,11 +100,8 @@ nav.outils a{color:var(--accent);font-weight:600;text-decoration:none;font-size:
 nav.outils a:hover{text-decoration:underline}
 nav.outils{align-items:center}
 .marque{display:flex;align-items:center;gap:8px;margin-inline-end:auto;color:var(--accent);text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:15px}
-.logo-balance{width:30px;height:30px;flex:none;overflow:visible;view-transition-name:logo-balance}
-@view-transition{navigation:auto}
-@keyframes apparition{from{opacity:0}to{opacity:1}}
-.entree-douce body{animation:apparition .3s ease-out}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.entree-douce body{animation:none}}select.langue{width:auto;font-size:14px;padding:6px 10px;background:var(--surface)}
+.logo-balance{width:30px;height:30px;flex:none;overflow:visible}
+select.langue{width:auto;font-size:14px;padding:6px 10px;background:var(--surface)}
 select.langue:empty{display:none}
 .total .eq,.sub .eq{display:block;font-size:13px;font-weight:500;font-family:var(--f-body);opacity:.85}
 .taux{margin:0;font-size:12.5px;color:var(--muted)}

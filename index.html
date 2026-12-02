@@ -30,9 +30,9 @@
     -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 25%);mask-image:linear-gradient(180deg,transparent 0%,#000 25%)}
 }
 
-/* Logo : la balance qui pèse quand on entre dans le calculateur (CSS seulement, sans bibliothèque) */
+/* Logo : la petite balance pèse seulement quand on la touche (CSS seulement, sans bibliothèque) */
 .marque{display:flex;align-items:center;gap:10px;color:#F2C230;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.02em}
-.logo-balance{width:52px;height:52px;flex:none;overflow:visible;view-transition-name:logo-balance;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.logo-balance{width:52px;height:52px;flex:none;overflow:visible;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .logo-balance .fleau,.logo-balance .plateau{transform-box:view-box}
 .logo-balance .fleau{transform-origin:32px 18px}
 .logo-balance.pese .fleau{animation:fleau 1.1s ease-in-out both}
@@ -59,14 +59,8 @@
 @keyframes b-plateau-d{0%,100%{transform:translate(0,0)}16%{transform:translate(1.4px,-22.5px)}36%{transform:translate(-3.5px,17.2px)}56%{transform:translate(1px,-10px)}74%{transform:translate(-.8px,4.9px)}88%{transform:translate(.3px,-2px)}}
 @keyframes b-ombre-g{0%,100%{transform:translate(0,0) scale(1);opacity:1}16%{transform:translate(4.9px,0) scale(1.2);opacity:1}36%{transform:translate(-1.4px,0) scale(.84);opacity:.76}56%{transform:translate(1.7px,0) scale(1.09);opacity:1}74%{transform:translate(-.6px,0) scale(.96);opacity:.93}88%{transform:translate(.3px,0) scale(1.02);opacity:1}}
 @keyframes b-ombre-d{0%,100%{transform:translate(0,0) scale(1);opacity:1}16%{transform:translate(1.4px,0) scale(.8);opacity:.69}36%{transform:translate(-3.5px,0) scale(1.15);opacity:1}56%{transform:translate(1px,0) scale(.91);opacity:.86}74%{transform:translate(-.8px,0) scale(1.04);opacity:1}88%{transform:translate(.3px,0) scale(.98);opacity:.97}}
-/* Passage en douceur vers le calculateur : transition du navigateur quand il sait la faire, sinon fondu simple. */
-@view-transition{navigation:auto}
-body{transition:opacity .2s ease-out}
-.sortie body{opacity:0}
 @media (prefers-reduced-motion:reduce){
-  @view-transition{navigation:none}
   .pese .fleau,.pese .plateau,.hero .balance.pese *{animation:none}
-  body{transition:none}
 }
 
 .swiper{width:100%;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
@@ -90,7 +84,7 @@ select.langue:empty{display:none}
 </head>
 <body>
 <div class="wrap">
-  <nav class="top"><a href="/calculateur/" data-entrer data-i18n="commun.calculateur">Calculateur de douane →</a><a href="/verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a><select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select></nav>
+  <nav class="top"><a href="/calculateur/" data-i18n="commun.calculateur">Calculateur de douane →</a><a href="/verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a><select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select></nav>
 
   <section class="hero" aria-labelledby="accroche">
     <!-- Balance = la vraie photo découpée en morceaux : fond (photo sans les pièces mobiles), ombres des plateaux,
@@ -123,7 +117,7 @@ select.langue:empty{display:none}
       <h1 id="accroche" data-i18n="vitrine.accroche">Avant d'importer, pesez le vrai prix.</h1>
       <p id="sous-titre" data-i18n="vitrine.sousTitre">Droits de douane, TVA, prélèvements : sachez exactement ce que vous paierez, avant que votre véhicule n'arrive au port.</p>
       <div class="actions">
-        <a class="btn" href="/calculateur/" data-entrer data-i18n="vitrine.calculer">Calculer mes frais</a>
+        <a class="btn" href="/calculateur/" data-i18n="vitrine.calculer">Calculer mes frais</a>
         <a class="btn sec" href="/verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a>
         <a class="btn sec" href="#galerie" data-i18n="vitrine.voir">Voir la vitrine</a>
       </div>
@@ -144,47 +138,27 @@ select.langue:empty{display:none}
 </div>
 
 <script>
-// La balance pèse (~1,1 s) : le petit logo ET la grande balance (photo en morceaux : seuls le fléau, les plateaux et leurs ombres bougent).
-//   - toucher ou cliquer la balance (logo ou grande balance) : elle pèse, la page ne change pas ;
-//   - bouton pour entrer dans le calculateur : elle pèse, puis la page passe en douceur.
-// « Réduire les animations » activé, ou clic pour ouvrir un nouvel onglet : on va directement à la page, sans animation.
+// La balance pèse (~1,1 s) SEULEMENT quand on la touche ou la clique, et seulement celle qu'on touche :
+// le petit logo et la grande balance (photo en morceaux) sont indépendants. Rien ne bouge au chargement de la page.
+// Les boutons (calculateur, vérification…) sont de simples liens : la page s'ouvre tout de suite, la balance ne bouge pas.
+// « Réduire les animations » activé : aucune animation.
 (function () {
   var reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var transitionNavigateur = "PageRevealEvent" in window; // transition de page native (Chrome, Edge, Safari récents)
-  var balances = [document.querySelector(".logo-balance"), document.querySelector(".hero .balance")].filter(Boolean);
-  var depart = false;
-
-  // Relance l'animation, même si elle tournait déjà (on retire la classe, le navigateur l'oublie, on la remet).
-  function peser() {
-    balances.forEach(function (b) { b.classList.remove("pese"); });
-    void document.documentElement.getBoundingClientRect();
-    balances.forEach(function (b) { b.classList.add("pese"); });
-  }
-
-  balances.forEach(function (b) {
-    b.addEventListener("click", function () { if (!reduit.matches && !depart) peser(); });
-  });
-
-  document.querySelectorAll("a[data-entrer]").forEach(function (lien) {
-    lien.addEventListener("click", function (e) {
-      if (reduit.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !balances.length) return;
-      e.preventDefault();
-      if (depart) return;
-      depart = true;
-      peser();
-      if (!transitionNavigateur) {
-        setTimeout(function () { document.documentElement.classList.add("sortie"); }, 900);
-        try { sessionStorage.setItem("douane-entree", "1"); } catch (x) {}
-      }
-      setTimeout(function () { location.href = lien.href; }, 1100);
+  [document.querySelector(".logo-balance"), document.querySelector(".hero .balance")].forEach(function (b) {
+    if (!b) return;
+    b.addEventListener("click", function () {
+      if (reduit.matches) return;
+      // Relance l'animation, même si elle tournait déjà (on retire la classe, le navigateur l'oublie, on la remet).
+      b.classList.remove("pese");
+      void b.getBoundingClientRect();
+      b.classList.add("pese");
     });
+    // Fin de la pesée : on retire la classe, la balance est au repos (rien ne rejoue au retour sur la page).
+    b.addEventListener("animationend", function (e) { if (e.animationName === "fleau" || e.animationName === "b-fleau") b.classList.remove("pese"); });
   });
-
-  // Retour arrière (page gardée en mémoire par le navigateur) : on remet la page dans son état normal.
+  // Retour arrière (page gardée en mémoire par le navigateur) : balance au repos.
   window.addEventListener("pageshow", function () {
-    depart = false;
-    document.documentElement.classList.remove("sortie");
-    balances.forEach(function (b) { b.classList.remove("pese"); });
+    document.querySelectorAll(".pese").forEach(function (b) { b.classList.remove("pese"); });
   });
 })();
 </script>
