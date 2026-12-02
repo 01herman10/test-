@@ -12,8 +12,8 @@
 /* Page d'accueil (vitrine) : la balance de la douane en fond, la phrase d'accroche par-dessus */
 .hero{position:relative;overflow:hidden;border-radius:16px;min-height:420px;display:flex;align-items:center;
   background:linear-gradient(180deg,#121318 0%,#04202c 55%,#002a3a 100%);color:#F4F7F6}
-.hero .balance{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:center;
-  --miroir:1;transform-origin:50% 14%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+.hero .balance{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
 .hero .texte{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;padding:36px 28px;max-width:540px}
 .hero .eyebrow{color:#F2C230}
@@ -33,23 +33,36 @@
 .logo-balance{width:52px;height:52px;flex:none;overflow:visible;view-transition-name:logo-balance;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .logo-balance .fleau,.logo-balance .plateau{transform-box:view-box}
 .logo-balance .fleau{transform-origin:32px 18px}
-.pese .fleau{animation:fleau .85s ease-in-out both}
-.pese .gauche{animation:plateau-gauche .85s ease-in-out both}
-.pese .droit{animation:plateau-droit .85s ease-in-out both}
-/* Le fléau penche à gauche, puis à droite, puis revient ; les plateaux restent droits et suivent ses bouts. */
-@keyframes fleau{0%{transform:rotate(0)}25%{transform:rotate(-10deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
-@keyframes plateau-gauche{0%{transform:translateY(0)}25%{transform:translateY(3.8px)}55%{transform:translateY(-3.1px)}80%{transform:translateY(1.2px)}100%{transform:translateY(0)}}
-@keyframes plateau-droit{0%{transform:translateY(0)}25%{transform:translateY(-3.8px)}55%{transform:translateY(3.1px)}80%{transform:translateY(-1.2px)}100%{transform:translateY(0)}}
-/* La grande photo de balance pèse aussi : elle se balance autour de son pivot, à gauche puis à droite. */
-.hero .balance.pese{animation:photo-pese .85s ease-in-out both}
-@keyframes photo-pese{0%{transform:scaleX(var(--miroir)) rotate(0)}25%{transform:scaleX(var(--miroir)) rotate(-2.5deg)}55%{transform:scaleX(var(--miroir)) rotate(2deg)}80%{transform:scaleX(var(--miroir)) rotate(-.8deg)}100%{transform:scaleX(var(--miroir)) rotate(0)}}
+.logo-balance.pese .fleau{animation:fleau 1.1s ease-in-out both}
+.logo-balance.pese .gauche{animation:plateau-gauche 1.1s ease-in-out both}
+.logo-balance.pese .droit{animation:plateau-droit 1.1s ease-in-out both}
+/* Comme une vraie balance : le fléau penche à gauche, puis à droite, de moins en moins, puis se stabilise.
+   Les plateaux restent droits et suivent les bouts du fléau (descente = longueur du bras × sinus de l'angle). */
+@keyframes fleau{0%,100%{transform:rotate(0)}16%{transform:rotate(-9deg)}36%{transform:rotate(7deg)}56%{transform:rotate(-4deg)}74%{transform:rotate(2deg)}88%{transform:rotate(-.8deg)}}
+@keyframes plateau-gauche{0%,100%{transform:translateY(0)}16%{transform:translateY(3.4px)}36%{transform:translateY(-2.7px)}56%{transform:translateY(1.5px)}74%{transform:translateY(-.8px)}88%{transform:translateY(.3px)}}
+@keyframes plateau-droit{0%,100%{transform:translateY(0)}16%{transform:translateY(-3.4px)}36%{transform:translateY(2.7px)}56%{transform:translateY(-1.5px)}74%{transform:translateY(.8px)}88%{transform:translateY(-.3px)}}
+
+/* Grande balance dessinée en pièces séparées : le pied ne bouge pas, seul le fléau penche ;
+   les plateaux suivent ses bouts (bras de 144) ; l'ombre d'un plateau qui descend grossit et fonce, puis s'éclaircit. */
+.hero .balance .b-fleau{transform-box:view-box;transform-origin:370px 182px}
+.hero .balance .b-ombre{transform-box:fill-box;transform-origin:50% 50%;opacity:.7}
+.hero .balance.pese .b-fleau{animation:b-fleau 1.1s ease-in-out both}
+.hero .balance.pese .b-plateau-g{animation:b-plateau-g 1.1s ease-in-out both}
+.hero .balance.pese .b-plateau-d{animation:b-plateau-d 1.1s ease-in-out both}
+.hero .balance.pese .b-ombre-g{animation:b-ombre-g 1.1s ease-in-out both}
+.hero .balance.pese .b-ombre-d{animation:b-ombre-d 1.1s ease-in-out both}
+@keyframes b-fleau{0%,100%{transform:rotate(0)}16%{transform:rotate(-9deg)}36%{transform:rotate(7deg)}56%{transform:rotate(-4deg)}74%{transform:rotate(2deg)}88%{transform:rotate(-.8deg)}}
+@keyframes b-plateau-g{0%,100%{transform:translate(0,0)}16%{transform:translate(3.5px,22.4px)}36%{transform:translate(-.3px,-17.6px)}56%{transform:translate(1.1px,10px)}74%{transform:translate(-.3px,-5px)}88%{transform:translate(.2px,2px)}}
+@keyframes b-plateau-d{0%,100%{transform:translate(0,0)}16%{transform:translate(0,-22.7px)}36%{transform:translate(-2.4px,17.5px)}56%{transform:translate(.4px,-10.1px)}74%{transform:translate(-.5px,5px)}88%{transform:translate(.1px,-2px)}}
+@keyframes b-ombre-g{0%,100%{transform:scale(1);opacity:.7}16%{transform:scale(1.25);opacity:.97}36%{transform:scale(.81);opacity:.49}56%{transform:scale(1.11);opacity:.82}74%{transform:scale(.95);opacity:.64}88%{transform:scale(1.02);opacity:.72}}
+@keyframes b-ombre-d{0%,100%{transform:scale(1);opacity:.7}16%{transform:scale(.75);opacity:.43}36%{transform:scale(1.19);opacity:.91}56%{transform:scale(.89);opacity:.58}74%{transform:scale(1.06);opacity:.76}88%{transform:scale(.98);opacity:.68}}
 /* Passage en douceur vers le calculateur : transition du navigateur quand il sait la faire, sinon fondu simple. */
 @view-transition{navigation:auto}
 body{transition:opacity .2s ease-out}
 .sortie body{opacity:0}
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
-  .pese .fleau,.pese .plateau,.hero .balance.pese{animation:none}
+  .pese .fleau,.pese .plateau,.hero .balance.pese *{animation:none}
   body{transition:none}
 }
 
@@ -69,7 +82,7 @@ select.langue:empty{display:none}
 :root:lang(ar){--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--f-display:"IBM Plex Sans Arabic",system-ui,sans-serif}
 :root:lang(ar) .eyebrow{letter-spacing:0;text-transform:none;font-family:var(--f-body)}
 /* Écriture de droite à gauche : la balance passe à gauche, le texte reste lisible à droite */
-[dir="rtl"] .hero .balance{right:auto;left:0;--miroir:-1;transform:scaleX(-1)}
+[dir="rtl"] .hero .balance{right:auto;left:0}
 </style>
 </head>
 <body>
@@ -77,7 +90,60 @@ select.langue:empty{display:none}
   <nav class="top"><a href="/calculateur/" data-entrer data-i18n="commun.calculateur">Calculateur de douane →</a><a href="/verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a><select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select></nav>
 
   <section class="hero" aria-labelledby="accroche">
-    <img class="balance" src="/vitrine/img/balance.jpg" alt="" width="740" height="576">
+    <!-- Balance dessinée en pièces séparées (même style que l'ancienne photo) : seuls le fléau, les plateaux et leurs ombres bougent. -->
+    <svg class="balance" viewBox="0 0 740 576" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="bFond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1115"/><stop offset=".5" stop-color="#0a2630"/><stop offset=".78" stop-color="#0f4f5d"/><stop offset="1" stop-color="#0a3a46"/></linearGradient>
+        <radialGradient id="bHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2aa3b5" stop-opacity=".55"/><stop offset="1" stop-color="#2aa3b5" stop-opacity="0"/></radialGradient>
+        <radialGradient id="bOmbre" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".55" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a5256"/><stop offset=".35" stop-color="#dfe4e6"/><stop offset=".55" stop-color="#9aa3a7"/><stop offset="1" stop-color="#3b4246"/></linearGradient>
+        <linearGradient id="bMetalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f2"/><stop offset=".45" stop-color="#a7afb3"/><stop offset="1" stop-color="#4b5357"/></linearGradient>
+        <linearGradient id="bBol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfd2"/><stop offset=".5" stop-color="#7d868b"/><stop offset="1" stop-color="#3c4448"/></linearGradient>
+      </defs>
+      <rect width="740" height="576" fill="url(#bFond)"/>
+      <ellipse cx="370" cy="470" rx="340" ry="120" fill="url(#bHalo)"/>
+      <!-- Ombres sur le sol : celle du pied reste fixe, celles des plateaux changent quand ils montent ou descendent. -->
+      <ellipse cx="370" cy="462" rx="110" ry="15" fill="url(#bOmbre)"/>
+      <ellipse class="b-ombre b-ombre-g" cx="226" cy="458" rx="86" ry="12" fill="url(#bOmbre)"/>
+      <ellipse class="b-ombre b-ombre-d" cx="514" cy="458" rx="86" ry="12" fill="url(#bOmbre)"/>
+      <!-- Pied (immobile) -->
+      <path d="M292 440h156v12a78 13 0 0 1-156 0z" fill="url(#bMetal)"/>
+      <ellipse cx="370" cy="440" rx="78" ry="12" fill="url(#bMetalV)"/>
+      <path d="M318 438c4-26 30-33 44-40h16c14 7 40 14 44 40z" fill="url(#bMetal)"/>
+      <ellipse cx="370" cy="398" rx="16" ry="5" fill="url(#bMetalV)"/>
+      <rect x="364" y="200" width="12" height="198" rx="3" fill="url(#bMetal)"/>
+      <ellipse cx="370" cy="384" rx="13" ry="6" fill="url(#bMetal)"/>
+      <ellipse cx="370" cy="210" rx="10" ry="5" fill="url(#bMetal)"/>
+      <!-- Plateau gauche (chaînes + coupe), accroché sous le bout gauche du fléau -->
+      <g class="b-plateau-g">
+        <path d="M226 197L156 370M226 197V374M226 197L296 370" fill="none" stroke="#c3cacd" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <path d="M154 371c14 26 130 26 144 0z" fill="url(#bBol)"/>
+        <ellipse cx="226" cy="371" rx="72" ry="9" fill="url(#bMetalV)"/>
+        <ellipse cx="226" cy="371" rx="63" ry="6" fill="#5d666a" opacity=".55"/>
+      </g>
+      <!-- Plateau droit -->
+      <g class="b-plateau-d">
+        <path d="M514 197L444 370M514 197V374M514 197L584 370" fill="none" stroke="#c3cacd" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <path d="M442 371c14 26 130 26 144 0z" fill="url(#bBol)"/>
+        <ellipse cx="514" cy="371" rx="72" ry="9" fill="url(#bMetalV)"/>
+        <ellipse cx="514" cy="371" rx="63" ry="6" fill="#5d666a" opacity=".55"/>
+      </g>
+      <!-- Fléau : la seule pièce qui penche, autour de son axe -->
+      <g class="b-fleau" fill="none" stroke-linecap="round">
+        <path d="M362 180c-30-12-62 18-100 8-14-4-24-10-36-14M378 180c30-12 62 18 100 8 14-4 24-10 36-14" stroke="#3a4246" stroke-width="9"/>
+        <path d="M362 180c-30-12-62 18-100 8-14-4-24-10-36-14M378 180c30-12 62 18 100 8 14-4 24-10 36-14" stroke="#cfd5d8" stroke-width="5"/>
+        <path d="M226 174c-12-5-18 9-8 14 8 4 14-3 9-8M514 174c12-5 18 9 8 14-8 4-14-3-9-8" stroke="#3a4246" stroke-width="6"/>
+        <path d="M226 174c-12-5-18 9-8 14 8 4 14-3 9-8M514 174c12-5 18 9 8 14-8 4-14-3-9-8" stroke="#cfd5d8" stroke-width="3"/>
+        <circle cx="226" cy="192" r="5" stroke="#cfd5d8" stroke-width="2.4"/>
+        <circle cx="514" cy="192" r="5" stroke="#cfd5d8" stroke-width="2.4"/>
+        <circle cx="370" cy="182" r="5" fill="url(#bMetalV)" stroke="none"/>
+      </g>
+      <!-- Tête ornée et pointe (immobiles, par-dessus l'axe du fléau) -->
+      <path d="M352 160q18-12 36 0l-4 26q-14 12-28 0z" fill="url(#bMetal)"/>
+      <path d="M362 168l8 14 8-14" fill="none" stroke="#2c3337" stroke-width="2"/>
+      <ellipse cx="370" cy="140" rx="9" ry="6" fill="url(#bMetal)"/>
+      <path d="M370 96c4 16 8 24 6 36h-12c-2-12 2-20 6-36z" fill="url(#bMetal)"/>
+    </svg>
     <div class="texte">
       <div class="marque">
         <svg class="logo-balance" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -115,8 +181,8 @@ select.langue:empty{display:none}
 </div>
 
 <script>
-// La balance pèse (~0,85 s) : le petit logo ET la grande photo.
-//   - toucher ou cliquer la balance (logo ou photo) : elle pèse, la page ne change pas ;
+// La balance pèse (~1,1 s) : le petit logo ET la grande balance dessinée (seuls le fléau, les plateaux et leurs ombres bougent).
+//   - toucher ou cliquer la balance (logo ou grande balance) : elle pèse, la page ne change pas ;
 //   - bouton pour entrer dans le calculateur : elle pèse, puis la page passe en douceur.
 // « Réduire les animations » activé, ou clic pour ouvrir un nouvel onglet : on va directement à la page, sans animation.
 (function () {
@@ -144,10 +210,10 @@ select.langue:empty{display:none}
       depart = true;
       peser();
       if (!transitionNavigateur) {
-        setTimeout(function () { document.documentElement.classList.add("sortie"); }, 650);
+        setTimeout(function () { document.documentElement.classList.add("sortie"); }, 900);
         try { sessionStorage.setItem("douane-entree", "1"); } catch (x) {}
       }
-      setTimeout(function () { location.href = lien.href; }, 850);
+      setTimeout(function () { location.href = lien.href; }, 1100);
     });
   });
 
