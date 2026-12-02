@@ -5,17 +5,56 @@
     "verifier": "Verificar o meu veículo",
     "vitrine": "A nossa montra",
     "vitrineFleche": "A nossa montra →",
-    "deuxPoints": ": "
+    "deuxPoints": ": ",
+    "calculateur": "Calculadora aduaneira →",
+    "marque": "Douane Afrique"
   },
   "pays": {
-    "BJ": { "nom": "Benim", "en": "no Benim", "port": "Porto de Cotonou", "note": " (limite a confirmar junto da alfândega do Benim)" },
-    "BF": { "nom": "Burkina Faso", "en": "no Burkina Faso", "port": "Estância aduaneira de Uagadugu", "ville": "Uagadugu" },
-    "CI": { "nom": "Costa do Marfim", "en": "na Costa do Marfim", "port": "Porto de Abidjan" },
-    "GW": { "nom": "Guiné-Bissau", "en": "na Guiné-Bissau", "port": "Porto de Bissau", "tvaNote": " (taxa a confirmar)" },
-    "ML": { "nom": "Mali", "en": "no Mali", "port": "Estância aduaneira de Bamaco", "ville": "Bamaco" },
-    "NE": { "nom": "Níger", "en": "no Níger", "port": "Estância aduaneira de Niamei", "ville": "Niamei" },
-    "SN": { "nom": "Senegal", "en": "no Senegal", "port": "Porto de Dacar" },
-    "TG": { "nom": "Togo", "en": "no Togo", "port": "Porto de Lomé" }
+    "BJ": {
+      "nom": "Benim",
+      "en": "no Benim",
+      "port": "Porto de Cotonou",
+      "note": " (limite a confirmar junto da alfândega do Benim)"
+    },
+    "BF": {
+      "nom": "Burkina Faso",
+      "en": "no Burkina Faso",
+      "port": "Estância aduaneira de Uagadugu",
+      "ville": "Uagadugu"
+    },
+    "CI": {
+      "nom": "Costa do Marfim",
+      "en": "na Costa do Marfim",
+      "port": "Porto de Abidjan"
+    },
+    "GW": {
+      "nom": "Guiné-Bissau",
+      "en": "na Guiné-Bissau",
+      "port": "Porto de Bissau",
+      "tvaNote": " (taxa a confirmar)"
+    },
+    "ML": {
+      "nom": "Mali",
+      "en": "no Mali",
+      "port": "Estância aduaneira de Bamaco",
+      "ville": "Bamaco"
+    },
+    "NE": {
+      "nom": "Níger",
+      "en": "no Níger",
+      "port": "Estância aduaneira de Niamei",
+      "ville": "Niamei"
+    },
+    "SN": {
+      "nom": "Senegal",
+      "en": "no Senegal",
+      "port": "Porto de Dacar"
+    },
+    "TG": {
+      "nom": "Togo",
+      "en": "no Togo",
+      "port": "Porto de Lomé"
+    }
   },
   "types": {
     "voiture": "Automóvel ligeiro",
@@ -58,7 +97,7 @@
     "prix": "Preço de compra do veículo",
     "fret": "Frete marítimo",
     "assurance": "Seguro de transporte",
-    "exemple": "Exemplo pré-preenchido: um carro usado de 2022 a 5 000 €. Substitua pelos seus valores (vírgula ou ponto aceites); o cálculo atualiza-se sozinho.",
+    "exemple": "Exemplo pré-preenchido: um carro usado de 2022 a 5 000 €, convertido na moeda escolhida. Substitua pelos seus valores (vírgula ou ponto aceites); o cálculo atualiza-se sozinho.",
     "montantInvalide": "Montante não reconhecido. Use apenas algarismos, por exemplo 5000 ou 5000,50.",
     "convertis": "Montantes convertidos: {{devise}}.",
     "tauxFixe": "1 € = 655,957 FCFA: taxa fixa legal (XOF e XAF).",
@@ -69,7 +108,7 @@
     "bulletin": "Boletim de estimativa",
     "cifTitre": "Valor aduaneiro",
     "cifTexte": "Preço + frete + seguro. Todos os impostos são calculados a partir deste montante.",
-    "cifTexteConverti": "Preço + frete + seguro, convertido em FCFA ({{taux}}). Todos os impostos são calculados a partir deste montante.",
+    "cifTexteConverti": "Preço + frete + seguro. A alfândega calcula os impostos em FCFA ({{taux}}); aqui são apresentados em {{devise}}.",
     "cifTexteXaf": "Preço + frete + seguro. O franco CFA da África Central (XAF) vale exatamente o franco CFA da África Ocidental (XOF). Todos os impostos são calculados a partir deste montante.",
     "ddTitre": "Direito aduaneiro · {{taux}} %",
     "ddTexte": "O imposto principal. A taxa depende do tipo de veículo: {{type}}.",
@@ -87,14 +126,16 @@
     "soitPct": "Ou seja, {{pct}} do valor CIF",
     "coutPort": "Custo total no porto",
     "coutArrivee": "Custo total à chegada",
-    "environ": "cerca de {{montant}}",
     "transit": "País sem acesso ao mar: o veículo desembarca num porto vizinho (Abidjan, Lomé, Cotonou, Dacar, Tema…) e segue por estrada até {{ville}}. Os custos de trânsito e de transporte rodoviário não estão incluídos.",
     "ctaTitre": "Vai comprar este veículo no estrangeiro?",
     "ctaTexte": "Mande verificar o anúncio antes de pagar: idade, custo total, documentos.",
     "ctaBouton": "Mandar verificar →",
     "papiers": "Documentos a preparar à chegada",
     "documents": "Documentos a preparar",
-    "avertissement": "Estimativa indicativa, baseada na pauta comum da UEMOA. Cada linha é arredondada ao franco, como num boletim de liquidação. O montante real pode variar com a cilindrada, a idade, os impostos nacionais e o valor fixado pela alfândega. Não incluído: honorários do despachante, taxas portuárias e de estacionamento, matrícula, seguro local. Confirme sempre junto da alfândega ou de um despachante aduaneiro credenciado."
+    "avertissement": "Estimativa indicativa, baseada na pauta comum da UEMOA. Cada linha é arredondada ao franco, como num boletim de liquidação. O montante real pode variar com a cilindrada, a idade, os impostos nacionais e o valor fixado pela alfândega. Não incluído: honorários do despachante, taxas portuárias e de estacionamento, matrícula, seguro local. Confirme sempre junto da alfândega ou de um despachante aduaneiro credenciado.",
+    "enFcfa": "A pagar na alfândega, em FCFA: {{montant}}",
+    "monnaiesCourantes": "Moedas comuns {{enPays}}",
+    "autresMonnaies": "Outras moedas"
   },
   "age": {
     "ans_one": "{{count}} ano",
@@ -106,13 +147,34 @@
     "inconnue": "Este veículo tem {{age}}. Esta calculadora não conhece o limite de idade para este tipo de veículo {{enPays}}. Alguns países fixam um para utilitários e veículos antigos: confirme junto da alfândega ou de um despachante antes de comprar."
   },
   "docs": {
-    "facture": { "titre": "Fatura de compra", "texte": "Entregue pelo vendedor ou pelo concessionário." },
-    "connaissement": { "titre": "Conhecimento de embarque (Bill of Lading)", "texte": "Emitido pela companhia marítima no envio." },
-    "carteGrise": { "titre": "Certificado de matrícula original", "texte": "A obter junto do vendedor, em original." },
-    "identite": { "titre": "Documento de identidade do importador", "texte": "Bilhete de identidade ou passaporte válido." },
-    "fiscal": { "titre": "Número de identificação fiscal", "texte": "Exigido em alguns países, junto das finanças." },
-    "transit": { "titre": "Documentos de trânsito", "texte": "Emitidos no porto de desembarque para atravessar o país vizinho até à fronteira." },
-    "declaration": { "titre": "Declaração aduaneira", "texte": "Feita por um despachante aduaneiro credenciado ({{port}})." }
+    "facture": {
+      "titre": "Fatura de compra",
+      "texte": "Entregue pelo vendedor ou pelo concessionário."
+    },
+    "connaissement": {
+      "titre": "Conhecimento de embarque (Bill of Lading)",
+      "texte": "Emitido pela companhia marítima no envio."
+    },
+    "carteGrise": {
+      "titre": "Certificado de matrícula original",
+      "texte": "A obter junto do vendedor, em original."
+    },
+    "identite": {
+      "titre": "Documento de identidade do importador",
+      "texte": "Bilhete de identidade ou passaporte válido."
+    },
+    "fiscal": {
+      "titre": "Número de identificação fiscal",
+      "texte": "Exigido em alguns países, junto das finanças."
+    },
+    "transit": {
+      "titre": "Documentos de trânsito",
+      "texte": "Emitidos no porto de desembarque para atravessar o país vizinho até à fronteira."
+    },
+    "declaration": {
+      "titre": "Declaração aduaneira",
+      "texte": "Feita por um despachante aduaneiro credenciado ({{port}})."
+    }
   },
   "verif": {
     "titrePage": "Verificar o meu veículo",

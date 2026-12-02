@@ -8,7 +8,8 @@ import { join } from "node:path";
 
 const racine = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(racine, "dist");
-const PUBLIC = ["index.html", "404.html", "presence.js", "douane", "i18n", "lib", "photos", "suivi", "verification", "vitrine"];
+// index.html = la vitrine (page d'accueil) ; calculateur/ = le calculateur ; vitrine/ = images, styles et bibliothèques de la vitrine.
+const PUBLIC = ["index.html", "404.html", "presence.js", "calculateur", "douane", "i18n", "lib", "photos", "suivi", "verification", "vitrine"];
 
 // Réglages publics lus dans wrangler.toml ([vars]).
 const config = readFileSync(join(racine, "wrangler.toml"), "utf8");
@@ -18,9 +19,13 @@ const ADMIN_CLOUDFLARE = Boolean(variable("GITHUB_CLIENT_ID") && SITE_URL);
 
 // Équivalent des redirections de netlify.toml. Tant que la connexion GitHub n'est pas réglée sur Cloudflare,
 // l'espace admin (Decap CMS) renvoie vers celui de Netlify, qui fonctionne.
+// La vitrine est la page d'accueil : son ancienne adresse y renvoie (les images et styles de /vitrine/… restent servis).
 const REDIRECTIONS = `# Fichier généré par scripts/construire-cloudflare.mjs
-/outils/galerie.html  /vitrine/  301
-/outils/*  /  301
+/vitrine  /  301
+/vitrine/  /  301
+/vitrine/index.html  /  301
+/outils/galerie.html  /  301
+/outils/*  /calculateur/  301
 ${ADMIN_CLOUDFLARE ? "" : "/admin  https://douane-afrique.netlify.app/admin/  302\n/admin/*  https://douane-afrique.netlify.app/admin/  302\n"}`;
 
 // En-têtes de sécurité. La politique de contenu (CSP) n'autorise que ce site, Google Fonts et les scripts du site :
@@ -44,7 +49,7 @@ const ENTETES = `# Fichier généré par scripts/construire-cloudflare.mjs
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
 
-${["/", "/verification/*", "/vitrine/*", "/suivi/*"].map((p) => `${p}\n  Content-Security-Policy: ${CSP}\n  X-Frame-Options: DENY\n`).join("\n")}`;
+${["/", "/calculateur/*", "/verification/*", "/vitrine/*", "/suivi/*"].map((p) => `${p}\n  Content-Security-Policy: ${CSP}\n  X-Frame-Options: DENY\n`).join("\n")}`;
 
 // Adresses qui passent par les fonctions (functions/) ; tout le reste est servi comme fichier.
 // Écrit à la main pour couvrir aussi « /api » et « /verification/merci/ » avec la barre finale.

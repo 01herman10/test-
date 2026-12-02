@@ -4,9 +4,9 @@ Site statique publié sur Netlify (douane-afrique.netlify.app) : estimation des 
 
 | Page | Adresse | Ce qu'elle fait |
 |---|---|---|
-| Calculateur de douane | `/` | Droits et taxes d'un véhicule : Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, Mali, Niger, Sénégal, Togo |
+| Vitrine (page d'accueil) | `/` | Bandeau « Avant d'importer, pesez le vrai prix. », galerie de photos ; le bouton d'entrée fait pencher la balance du logo (~0,85 s) puis passe en douceur au calculateur (aucune animation si « réduire les animations » est activé). L'ancienne adresse `/vitrine/` y renvoie. |
+| Calculateur de douane | `/calculateur/` | Droits et taxes d'un véhicule : Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, Mali, Niger, Sénégal, Togo |
 | Vérification avant achat | `/verification/` | Formulaire « Faire vérifier mon véhicule » (Netlify Forms) ; page de remerciement `/verification/merci/` |
-| Vitrine | `/vitrine/` | Bandeau « Avant d'importer, pesez le vrai prix. » et galerie de photos |
 | Espace admin | `/admin/` | Modifier l'accroche et les photos de la vitrine, sans toucher au code |
 
 Les taux, les limites d'âge et les prélèvements sont indicatifs et doivent être vérifiés auprès des douanes ou d'un transitaire agréé. Les points à confirmer sont signalés dans le calculateur.
@@ -75,7 +75,9 @@ Français (par défaut), anglais, portugais, arabe (de droite à gauche) et swah
 
 ## Monnaies
 
-Les montants peuvent être saisis en franc CFA de l'Ouest (XOF) ou du Centre (XAF), euro, dollar américain, naira, cedi, dirham marocain, yuan chinois ou dirham des Émirats. Les taxes restent calculées et affichées en FCFA, avec un rappel dans la monnaie choisie.
+Les montants peuvent être saisis en franc CFA de l'Ouest (XOF) ou du Centre (XAF), euro, dollar américain, naira, cedi, dirham marocain, yuan chinois ou dirham des Émirats. Les taxes sont calculées en FCFA, comme à la douane, puis **tout le résultat (chaque ligne, total, coût total) s'affiche dans la monnaie choisie**, avec un rappel du montant à payer en FCFA.
+
+**Monnaie par défaut selon le pays** (`MONNAIES_PAYS` dans `douane/monnaies.js`) : les 8 pays de l'UEMOA ont la même monnaie, le franc CFA de l'Ouest (XOF), choisi par défaut. En tête du sélecteur, les monnaies courantes pour importer un véhicule vers le pays choisi : euro (véhicules d'Europe) et dollar (États-Unis, Dubaï, Asie) partout, plus le naira au Bénin et au Niger, dont le commerce de véhicules d'occasion est tourné vers le Nigeria ([étude sur les commerçants nigériens à Cotonou](https://www.researchgate.net/publication/31305490_Nigerien_Second-Hand_Car_Traders_in_Cotonou_A_Sociocultural_Analysis_of_Economic_Decision-Making), [Benin Institutional Diagnostic, ch. 8](https://edi.opml.co.uk/wpcms/wp-content/uploads/2019/08/08-ch8-Benin-Nigeria_new.pdf)). Si le visiteur choisit lui-même une monnaie, elle est gardée quand il change de pays.
 - Taux fixe légal : 1 € = 655,957 FCFA (XOF et XAF, à parité), jamais pris d'une source extérieure.
 - Autres monnaies : taux du jour récupérés par `GET /api/taux`, gardés 6 h dans la base D1, avec leur date affichée sous le sélecteur. Source principale [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api) (domaine public, CC0-1.0), secours [ExchangeRate-API](https://www.exchangerate-api.com) (accès libre, attribution affichée). Un taux hors des bornes de `douane/monnaies.js` est refusé.
 - `/api/estimation` accepte aussi ces monnaies (`devise=USD`, etc.).

@@ -5,17 +5,56 @@
     "verifier": "Faire vérifier mon véhicule",
     "vitrine": "Notre vitrine",
     "vitrineFleche": "Notre vitrine →",
-    "deuxPoints": " : "
+    "deuxPoints": " : ",
+    "calculateur": "Calculateur de douane →",
+    "marque": "Douane Afrique"
   },
   "pays": {
-    "BJ": { "nom": "Bénin", "en": "au Bénin", "port": "Port de Cotonou", "note": " (limite à confirmer auprès des douanes béninoises)" },
-    "BF": { "nom": "Burkina Faso", "en": "au Burkina Faso", "port": "Bureau de douane de Ouagadougou", "ville": "Ouagadougou" },
-    "CI": { "nom": "Côte d'Ivoire", "en": "en Côte d'Ivoire", "port": "Port d'Abidjan" },
-    "GW": { "nom": "Guinée-Bissau", "en": "en Guinée-Bissau", "port": "Port de Bissau", "tvaNote": " (taux à confirmer)" },
-    "ML": { "nom": "Mali", "en": "au Mali", "port": "Bureau de douane de Bamako", "ville": "Bamako" },
-    "NE": { "nom": "Niger", "en": "au Niger", "port": "Bureau de douane de Niamey", "ville": "Niamey" },
-    "SN": { "nom": "Sénégal", "en": "au Sénégal", "port": "Port de Dakar" },
-    "TG": { "nom": "Togo", "en": "au Togo", "port": "Port de Lomé" }
+    "BJ": {
+      "nom": "Bénin",
+      "en": "au Bénin",
+      "port": "Port de Cotonou",
+      "note": " (limite à confirmer auprès des douanes béninoises)"
+    },
+    "BF": {
+      "nom": "Burkina Faso",
+      "en": "au Burkina Faso",
+      "port": "Bureau de douane de Ouagadougou",
+      "ville": "Ouagadougou"
+    },
+    "CI": {
+      "nom": "Côte d'Ivoire",
+      "en": "en Côte d'Ivoire",
+      "port": "Port d'Abidjan"
+    },
+    "GW": {
+      "nom": "Guinée-Bissau",
+      "en": "en Guinée-Bissau",
+      "port": "Port de Bissau",
+      "tvaNote": " (taux à confirmer)"
+    },
+    "ML": {
+      "nom": "Mali",
+      "en": "au Mali",
+      "port": "Bureau de douane de Bamako",
+      "ville": "Bamako"
+    },
+    "NE": {
+      "nom": "Niger",
+      "en": "au Niger",
+      "port": "Bureau de douane de Niamey",
+      "ville": "Niamey"
+    },
+    "SN": {
+      "nom": "Sénégal",
+      "en": "au Sénégal",
+      "port": "Port de Dakar"
+    },
+    "TG": {
+      "nom": "Togo",
+      "en": "au Togo",
+      "port": "Port de Lomé"
+    }
   },
   "types": {
     "voiture": "Voiture particulière",
@@ -58,7 +97,7 @@
     "prix": "Prix d'achat du véhicule",
     "fret": "Fret maritime",
     "assurance": "Assurance transport",
-    "exemple": "Exemple prérempli : une voiture d'occasion de 2022 à 5 000 €. Remplacez par vos chiffres (virgule ou point acceptés), le calcul se met à jour tout seul.",
+    "exemple": "Exemple prérempli : une voiture d'occasion de 2022 à 5 000 €, convertie dans la monnaie choisie. Remplacez par vos chiffres (virgule ou point acceptés), le calcul se met à jour tout seul.",
     "montantInvalide": "Montant non reconnu. Utilisez seulement des chiffres, par exemple 5000 ou 5000,50.",
     "convertis": "Montants convertis : {{devise}}.",
     "tauxFixe": "1 € = 655,957 FCFA : taux fixe légal (XOF et XAF).",
@@ -69,7 +108,7 @@
     "bulletin": "Bulletin d'estimation",
     "cifTitre": "Valeur en douane",
     "cifTexte": "Prix + fret + assurance. Toutes les taxes se calculent à partir de ce montant.",
-    "cifTexteConverti": "Prix + fret + assurance, converti en FCFA ({{taux}}). Toutes les taxes se calculent à partir de ce montant.",
+    "cifTexteConverti": "Prix + fret + assurance. La douane calcule les taxes en FCFA ({{taux}}) ; elles sont affichées ici en {{devise}}.",
     "cifTexteXaf": "Prix + fret + assurance. Le franc CFA du Centre (XAF) vaut exactement le franc CFA de l'Ouest (XOF). Toutes les taxes se calculent à partir de ce montant.",
     "ddTitre": "Droit de douane · {{taux}} %",
     "ddTexte": "La taxe principale. Son taux dépend du type de véhicule : {{type}}.",
@@ -87,14 +126,16 @@
     "soitPct": "Soit {{pct}} de la valeur CIF",
     "coutPort": "Coût total au port",
     "coutArrivee": "Coût total à l'arrivée",
-    "environ": "soit environ {{montant}}",
     "transit": "Pays sans accès à la mer : le véhicule débarque dans un port voisin (Abidjan, Lomé, Cotonou, Dakar, Tema…) puis rejoint {{ville}} par la route. Les frais de transit et de transport routier ne sont pas inclus.",
     "ctaTitre": "Vous achetez ce véhicule à l'étranger ?",
     "ctaTexte": "Faites vérifier l'annonce avant de payer : âge, coût total, papiers.",
     "ctaBouton": "Faire vérifier →",
     "papiers": "Papiers à préparer à l'arrivée",
     "documents": "Documents à préparer",
-    "avertissement": "Estimation indicative, basée sur le tarif commun UEMOA. Chaque ligne est arrondie au franc, comme sur un bulletin de liquidation. Le montant réel peut varier selon la cylindrée, l'âge, les taxes nationales et la valeur retenue par la douane. Non inclus : honoraires du transitaire, frais de port et de parking, immatriculation, assurance locale. Vérifiez toujours auprès des douanes ou d'un transitaire agréé."
+    "avertissement": "Estimation indicative, basée sur le tarif commun UEMOA. Chaque ligne est arrondie au franc, comme sur un bulletin de liquidation. Le montant réel peut varier selon la cylindrée, l'âge, les taxes nationales et la valeur retenue par la douane. Non inclus : honoraires du transitaire, frais de port et de parking, immatriculation, assurance locale. Vérifiez toujours auprès des douanes ou d'un transitaire agréé.",
+    "enFcfa": "À payer à la douane, en FCFA : {{montant}}",
+    "monnaiesCourantes": "Monnaies courantes {{enPays}}",
+    "autresMonnaies": "Autres monnaies"
   },
   "age": {
     "ans_one": "{{count}} an",
@@ -106,13 +147,34 @@
     "inconnue": "Ce véhicule a {{age}}. Ce calculateur ne connaît pas la limite d'âge pour ce type de véhicule {{enPays}}. Certains pays en fixent une pour les utilitaires et les véhicules anciens : vérifiez auprès des douanes ou d'un transitaire avant d'acheter."
   },
   "docs": {
-    "facture": { "titre": "Facture d'achat", "texte": "Remise par le vendeur ou le concessionnaire." },
-    "connaissement": { "titre": "Connaissement (Bill of Lading)", "texte": "Remis par la compagnie maritime à l'expédition." },
-    "carteGrise": { "titre": "Carte grise d'origine", "texte": "À récupérer auprès du vendeur, en original." },
-    "identite": { "titre": "Pièce d'identité de l'importateur", "texte": "Carte d'identité ou passeport valide." },
-    "fiscal": { "titre": "Identifiant fiscal", "texte": "Demandé selon le pays, auprès des impôts." },
-    "transit": { "titre": "Documents de transit", "texte": "Établis au port de débarquement pour traverser le pays voisin jusqu'à la frontière." },
-    "declaration": { "titre": "Déclaration en douane", "texte": "Faite par un transitaire agréé au {{port}}." }
+    "facture": {
+      "titre": "Facture d'achat",
+      "texte": "Remise par le vendeur ou le concessionnaire."
+    },
+    "connaissement": {
+      "titre": "Connaissement (Bill of Lading)",
+      "texte": "Remis par la compagnie maritime à l'expédition."
+    },
+    "carteGrise": {
+      "titre": "Carte grise d'origine",
+      "texte": "À récupérer auprès du vendeur, en original."
+    },
+    "identite": {
+      "titre": "Pièce d'identité de l'importateur",
+      "texte": "Carte d'identité ou passeport valide."
+    },
+    "fiscal": {
+      "titre": "Identifiant fiscal",
+      "texte": "Demandé selon le pays, auprès des impôts."
+    },
+    "transit": {
+      "titre": "Documents de transit",
+      "texte": "Établis au port de débarquement pour traverser le pays voisin jusqu'à la frontière."
+    },
+    "declaration": {
+      "titre": "Déclaration en douane",
+      "texte": "Faite par un transitaire agréé au {{port}}."
+    }
   },
   "verif": {
     "titrePage": "Faire vérifier mon véhicule",

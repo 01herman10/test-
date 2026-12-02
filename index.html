@@ -3,414 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-</head>
-<body style="margin:0">
-<title data-i18n="calc.titrePage">Calculateur Douane Véhicule</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title data-i18n="vitrine.titrePage">Vitrine Douane Afrique</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/vitrine/style.css">
+<link rel="stylesheet" href="/vitrine/lib/swiper/swiper-bundle.min.css">
+<link rel="stylesheet" href="/vitrine/lib/photoswipe/photoswipe.css">
 <style>
-/* Layout : bulletin de liquidation douanière — formulaire à gauche, ticket de calcul à droite, une seule colonne sur téléphone */
-:root{
-  --bg:#EDF1F0; --surface:#FFFFFF; --ink:#15232A; --muted:#566870; --line:#D2DBDA;
-  --accent:#0D5A66; --accent-ink:#FFFFFF; --mark:#F2C230; --mark-ink:#15232A;
-  --danger:#B3261E; --danger-bg:#FBE8E6; --ok:#1E7448; --ok-bg:#E5F3EB;
-  --warn:#7A4B00; --warn-bg:#FCEFD2;
-  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+/* Page d'accueil (vitrine) : la balance de la douane en fond, la phrase d'accroche par-dessus */
+.hero{position:relative;overflow:hidden;border-radius:16px;min-height:420px;display:flex;align-items:center;
+  background:linear-gradient(180deg,#121318 0%,#04202c 55%,#002a3a 100%);color:#F4F7F6}
+.hero .balance{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:center;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.hero .texte{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;padding:36px 28px;max-width:540px}
+.hero .eyebrow{color:#F2C230}
+.hero h1{color:#fff;font-size:clamp(30px,6vw,52px);margin:0;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero p{margin:0;color:#D5E0DF;font-size:17px;max-width:44ch}
+.hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn{background:#F2C230;color:#15232A}
+.hero .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+@media (max-width:760px){
+  .hero{min-height:620px;align-items:flex-start}
+  .hero .balance{top:auto;bottom:0;right:0;left:0;width:100%;height:auto;max-width:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1618; --surface:#162226; --ink:#E5ECEB; --muted:#93A5A9; --line:#2A3B40;
-  --accent:#62B6C3; --accent-ink:#0E1618; --mark:#E8B829; --mark-ink:#15232A;
-  --danger:#F28A80; --danger-bg:#3A1D1B; --ok:#62C792; --ok-bg:#16301F;
-  --warn:#F0C46A; --warn-bg:#352A12; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E1618; --surface:#162226; --ink:#E5ECEB; --muted:#93A5A9; --line:#2A3B40;
-  --accent:#62B6C3; --accent-ink:#0E1618; --mark:#E8B829; --mark-ink:#15232A;
-  --danger:#F28A80; --danger-bg:#3A1D1B; --ok:#62C792; --ok-bg:#16301F;
-  --warn:#F0C46A; --warn-bg:#352A12; color-scheme:dark}
 
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
-.wrap{max-width:1060px;margin:0 auto;padding-block:28px 88px;
-  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));
-  display:flex;flex-direction:column;gap:22px}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,6vw,42px);line-height:1.05;margin:6px 0 8px;text-wrap:balance;letter-spacing:-.01em}
-.lead{margin:0;color:var(--muted);max-width:62ch}
-.grid{display:grid;grid-template-columns:1fr;gap:20px}
-@media (min-width:880px){.grid{grid-template-columns:1fr 1.1fr;align-items:start}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
-.h{font-family:var(--f-display);font-weight:600;font-size:17px;margin:0;letter-spacing:.01em}
-form{display:flex;flex-direction:column;gap:16px}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:420px){.row2{grid-template-columns:1fr}}
-label,.lbl{font-weight:500;font-size:14px}
-select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
-input.money{font-variant-numeric:tabular-nums}
-input[aria-invalid="true"]{border-color:var(--danger);background:var(--danger-bg)}
-.err{margin:0;font-size:13px;color:var(--danger)}
-select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.seg{position:relative;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label{flex:1;text-align:center;padding:10px 8px;cursor:pointer;font-size:15px}
-.seg input:checked+label{background:var(--accent);color:var(--accent-ink)}
-.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-3px}
-.hint{margin:0;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
-.conv{margin:0;font-size:13px;color:var(--accent)}
-hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+/* Logo : la balance qui pèse quand on entre dans le calculateur (CSS seulement, sans bibliothèque) */
+.marque{display:flex;align-items:center;gap:10px;color:#F2C230;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.02em}
+.logo-balance{width:52px;height:52px;flex:none;overflow:visible;view-transition-name:logo-balance}
+.logo-balance .fleau,.logo-balance .plateau{transform-box:view-box}
+.logo-balance .fleau{transform-origin:32px 18px}
+.pese .fleau{animation:fleau .85s ease-in-out both}
+.pese .gauche{animation:plateau-gauche .85s ease-in-out both}
+.pese .droit{animation:plateau-droit .85s ease-in-out both}
+/* Le fléau penche à gauche, puis à droite, puis revient ; les plateaux restent droits et suivent ses bouts. */
+@keyframes fleau{0%{transform:rotate(0)}25%{transform:rotate(-10deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@keyframes plateau-gauche{0%{transform:translateY(0)}25%{transform:translateY(3.8px)}55%{transform:translateY(-3.1px)}80%{transform:translateY(1.2px)}100%{transform:translateY(0)}}
+@keyframes plateau-droit{0%{transform:translateY(0)}25%{transform:translateY(-3.8px)}55%{transform:translateY(3.1px)}80%{transform:translateY(-1.2px)}100%{transform:translateY(0)}}
+/* Passage en douceur vers le calculateur : transition du navigateur quand il sait la faire, sinon fondu simple. */
+@view-transition{navigation:auto}
+body{transition:opacity .2s ease-out}
+.sortie body{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .pese .fleau,.pese .plateau{animation:none}
+  body{transition:none}
+}
 
-.ticket{display:flex;flex-direction:column;gap:14px}
-.ticket-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.ticket-head strong{font-family:var(--f-display);font-size:17px}
-.alert{border-radius:8px;padding:12px 14px;font-size:14px}
-.alert.ok{background:var(--ok-bg);color:var(--ok)}
-.alert.bad{background:var(--danger-bg);color:var(--danger);font-weight:500}
-.alert.warn{background:var(--warn-bg);color:var(--warn)}
-.alert.info{background:var(--bg);color:var(--muted)}
-ol.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-ol.lines li{display:grid;grid-template-columns:52px 1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
-.code{font-family:var(--f-mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 0;text-align:center}
-.lab{font-weight:600;min-width:0}
-.lab small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
-.amt{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
-.amt,#total,.sub b{direction:ltr;unicode-bidi:isolate}
-.big{display:flex;flex-direction:column;align-items:flex-end}
-li.cif .amt{color:var(--muted)}
-.total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mark);color:var(--mark-ink);border-radius:10px;padding:14px 16px}
-.total span:first-child{font-weight:600}
-.total .big{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,5vw,30px);font-variant-numeric:tabular-nums}
-.sub{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.sub b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
-.dim{opacity:.45}
-
-.docs ul{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:700px){.docs ul{grid-template-columns:1fr 1fr}}
-.docs li{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
-.docs li b{display:block;font-weight:600}
-.docs li span{font-size:13px;color:var(--muted)}
-nav.outils{display:flex;justify-content:flex-end;gap:8px 18px;flex-wrap:wrap}
-.cta-verif{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--accent);border-radius:10px;padding:12px 14px;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px}
-.cta-verif:hover{background:var(--bg)}
-.cta-verif small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-nav.outils a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
-nav.outils a:hover{text-decoration:underline}
-nav.outils{align-items:center}
-select.langue{width:auto;font-size:14px;padding:6px 10px;background:var(--surface)}
+.swiper{width:100%;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.swiper-slide{position:relative;aspect-ratio:3/2;max-width:100%}
+.swiper-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.swiper-slide .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.swiper-slide .cap b{display:block;font-family:var(--f-display);font-size:20px}
+.swiper{--swiper-theme-color:var(--mark)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gal a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.top{align-items:center}
+select.langue{width:auto;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-inline-start:auto}
 select.langue:empty{display:none}
-.total .eq,.sub .eq{display:block;font-size:13px;font-weight:500;font-family:var(--f-body);opacity:.85}
-.taux{margin:0;font-size:12.5px;color:var(--muted)}
-.taux a{color:var(--accent)}
-.fine{font-size:13px;color:var(--muted);margin:0;max-width:75ch}
 :root:lang(ar){--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--f-display:"IBM Plex Sans Arabic",system-ui,sans-serif}
 :root:lang(ar) .eyebrow{letter-spacing:0;text-transform:none;font-family:var(--f-body)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Écriture de droite à gauche : la balance passe à gauche, le texte reste lisible à droite */
+[dir="rtl"] .hero .balance{right:auto;left:0;transform:scaleX(-1)}
 </style>
-
+</head>
+<body>
 <div class="wrap">
-  <nav class="outils">
-    <select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select>
-    <a href="verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a><a href="vitrine/" data-i18n="commun.vitrineFleche">Notre vitrine →</a>
-  </nav>
-  <header>
-    <div class="eyebrow" data-i18n="calc.eyebrow">Zone UEMOA · 8 pays</div>
-    <h1 data-i18n="calc.titre">Combien vais-je payer à la douane&nbsp;?</h1>
-    <p class="lead" data-i18n="calc.intro">Entrez votre véhicule, sa valeur et le pays d'arrivée. Le calcul détaille chaque taxe et explique pourquoi vous la payez.</p>
-  </header>
+  <nav class="top"><a href="/calculateur/" data-entrer data-i18n="commun.calculateur">Calculateur de douane →</a><a href="/verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a><select class="langue" data-langues aria-label="Langue" data-i18n-attr="aria-label:commun.langue"></select></nav>
 
-  <div class="grid">
-    <section class="card" aria-label="Informations du véhicule" data-i18n-attr="aria-label:calc.infosVehicule">
-      <form id="f" novalidate>
-        <h2 class="h" data-i18n="calc.votreVehicule">Votre véhicule</h2>
-        <div class="field">
-          <label for="pays" data-i18n="calc.paysArrivee">Pays d'arrivée</label>
-          <select id="pays"></select>
-        </div>
-        <div class="field">
-          <label for="type" data-i18n="calc.typeVehicule">Type de véhicule</label>
-          <select id="type"></select>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <span class="lbl" id="etat-l" data-i18n="calc.etat">État</span>
-            <div class="seg" role="radiogroup" aria-labelledby="etat-l">
-              <input type="radio" name="etat" id="etat-occ" value="occasion" checked><label for="etat-occ" data-i18n="calc.occasion">Occasion</label>
-              <input type="radio" name="etat" id="etat-neuf" value="neuf"><label for="etat-neuf" data-i18n="calc.neuf">Neuf</label>
-            </div>
-          </div>
-          <div class="field">
-            <label for="annee" data-i18n="calc.annee">Année de fabrication</label>
-            <input id="annee" type="number" inputmode="numeric" min="1980" step="1" value="2022">
-          </div>
-        </div>
-
-        <hr class="sep">
-        <h2 class="h" data-i18n="calc.prixTransport">Prix et transport</h2>
-        <div class="field">
-          <label for="devise" data-i18n="calc.monnaie">Monnaie de vos montants</label>
-          <select id="devise"><option value="EUR">Euro (EUR)</option><option value="XOF">Franc CFA (XOF)</option></select>
-          <p class="conv" id="conv" aria-live="polite" hidden></p>
-          <p class="taux" id="taux-info"></p>
-        </div>
-        <div class="field">
-          <label for="prix"><span data-i18n="calc.prix">Prix d'achat du véhicule</span> <span class="cur">(€)</span></label>
-          <input id="prix" class="money" type="text" inputmode="decimal" autocomplete="off" value="5000" aria-describedby="prix-err">
-          <p class="err" id="prix-err" hidden></p>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="fret"><span data-i18n="calc.fret">Fret maritime</span> <span class="cur">(€)</span></label>
-            <input id="fret" class="money" type="text" inputmode="decimal" autocomplete="off" value="400" aria-describedby="fret-err">
-            <p class="err" id="fret-err" hidden></p>
-          </div>
-          <div class="field">
-            <label for="assur"><span data-i18n="calc.assurance">Assurance transport</span> <span class="cur">(€)</span></label>
-            <input id="assur" class="money" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="assur-err">
-            <p class="err" id="assur-err" hidden></p>
-          </div>
-        </div>
-        <p class="hint" data-i18n="calc.exemple">Exemple prérempli : une voiture d'occasion de 2022 à 5&nbsp;000&nbsp;€. Remplacez par vos chiffres (virgule ou point acceptés), le calcul se met à jour tout seul.</p>
-      </form>
-    </section>
-
-    <section class="card ticket" aria-label="Résultat du calcul" data-i18n-attr="aria-label:calc.resultat">
-      <div class="ticket-head">
-        <span class="eyebrow" data-i18n="calc.bulletin">Bulletin d'estimation</span>
-        <strong id="t-port"></strong>
+  <section class="hero" aria-labelledby="accroche">
+    <img class="balance" src="/vitrine/img/balance.jpg" alt="" width="740" height="576">
+    <div class="texte">
+      <div class="marque">
+        <svg class="logo-balance" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 18V52M21 57H43M25 57c1-5 13-5 14 0"/>
+            <g class="fleau"><path d="M10 18H54"/><circle cx="32" cy="15" r="2.6" fill="currentColor" stroke="none"/></g>
+            <g class="plateau gauche"><path d="M10 18 4 36M10 18l6 18" stroke-width="1.4"/><path d="M2 36h16c-1 5-15 5-16 0Z" fill="currentColor" fill-opacity=".3"/></g>
+            <g class="plateau droit"><path d="M54 18 48 36M54 18l6 18" stroke-width="1.4"/><path d="M46 36h16c-1 5-15 5-16 0Z" fill="currentColor" fill-opacity=".3"/></g>
+          </g>
+        </svg>
+        <span data-i18n="commun.marque">Douane Afrique</span>
       </div>
-      <div id="alerte" class="alert" role="status" aria-live="polite"></div>
-      <div id="transit" class="alert info" hidden></div>
-      <div id="calc" class="ticket" style="gap:14px">
-        <ol class="lines" id="lignes"></ol>
-        <div class="total" aria-live="polite" aria-atomic="true"><span data-i18n="calc.total">Total droits et taxes</span><span class="big"><span id="total"></span><span class="eq" id="total-eq" hidden></span></span></div>
-        <div class="sub"><span id="l-pct">Soit <b id="pct"></b> de la valeur CIF</span><span><span id="l-grand">Coût total au port</span><span id="l-deux"> : </span><b id="grand"></b><span class="eq" id="grand-eq" hidden></span></span></div>
+      <div class="eyebrow" data-i18n="vitrine.eyebrow">Dédouanement · Zone UEMOA</div>
+      <h1 id="accroche" data-i18n="vitrine.accroche">Avant d'importer, pesez le vrai prix.</h1>
+      <p id="sous-titre" data-i18n="vitrine.sousTitre">Droits de douane, TVA, prélèvements : sachez exactement ce que vous paierez, avant que votre véhicule n'arrive au port.</p>
+      <div class="actions">
+        <a class="btn" href="/calculateur/" data-entrer data-i18n="vitrine.calculer">Calculer mes frais</a>
+        <a class="btn sec" href="/verification/" data-i18n="commun.verifier">Faire vérifier mon véhicule</a>
+        <a class="btn sec" href="#galerie" data-i18n="vitrine.voir">Voir la vitrine</a>
       </div>
-      <a class="cta-verif" id="cta-verif" href="verification/"><span><span data-i18n="calc.ctaTitre">Vous achetez ce véhicule à l'étranger ?</span><small data-i18n="calc.ctaTexte">Faites vérifier l'annonce avant de payer : âge, coût total, papiers.</small></span><span data-i18n="calc.ctaBouton">Faire vérifier →</span></a>
-    </section>
-  </div>
-
-  <section class="card docs" aria-label="Documents à préparer" data-i18n-attr="aria-label:calc.documents">
-    <h2 class="h" data-i18n="calc.papiers">Papiers à préparer à l'arrivée</h2>
-    <ul id="docs"></ul>
+    </div>
   </section>
 
-  <p class="fine" data-i18n="calc.avertissement">Estimation indicative, basée sur le tarif commun UEMOA. Chaque ligne est arrondie au franc, comme sur un bulletin de liquidation. Le montant réel peut varier selon la cylindrée, l'âge, les taxes nationales et la valeur retenue par la douane. Non inclus : honoraires du transitaire, frais de port et de parking, immatriculation, assurance locale. Vérifiez toujours auprès des douanes ou d'un transitaire agréé.</p>
+  <p class="msg info" id="etat" data-i18n="vitrine.chargement">Chargement de la vitrine…</p>
+  <div class="swiper" id="diapo" hidden>
+    <div class="swiper-wrapper" id="slides"></div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+  <section class="card" id="galerie" hidden>
+    <h2 id="titre" data-i18n="vitrine.titreGalerie">Notre vitrine</h2>
+    <div class="gal" id="gal"></div>
+  </section>
 </div>
 
+<script>
+// Entrée dans le calculateur : la balance pèse (~0,85 s), puis la page passe en douceur.
+// « Réduire les animations » activé, ou clic pour ouvrir un nouvel onglet : on va directement à la page.
+(function () {
+  var reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var transitionNavigateur = "PageRevealEvent" in window; // transition de page native (Chrome, Edge, Safari récents)
+  document.querySelectorAll("a[data-entrer]").forEach(function (lien) {
+    lien.addEventListener("click", function (e) {
+      if (reduit.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var logo = document.querySelector(".logo-balance");
+      if (!logo) return;
+      e.preventDefault();
+      if (logo.classList.contains("pese")) return;
+      logo.classList.add("pese");
+      if (!transitionNavigateur) {
+        setTimeout(function () { document.documentElement.classList.add("sortie"); }, 650);
+        try { sessionStorage.setItem("douane-entree", "1"); } catch (x) {}
+      }
+      setTimeout(function () { location.href = lien.href; }, 850);
+    });
+  });
+  // Retour arrière (page gardée en mémoire par le navigateur) : on remet la page dans son état normal.
+  window.addEventListener("pageshow", function () {
+    document.documentElement.classList.remove("sortie");
+    var logo = document.querySelector(".logo-balance");
+    if (logo) logo.classList.remove("pese");
+  });
+})();
+</script>
+<script src="/vitrine/lib/swiper/swiper-bundle.min.js"></script>
 <script type="module">
-import { EUR, PAYS, TYPES, estimer } from "./douane/regles.js";
-import { DEVISES, symbole, tauxParEuro, convertir, montantsPourEstimation } from "./douane/monnaies.js";
-import { demarrerLangue, t, localeNombres } from "./i18n/i18n.js";
-import { phraseAgeTraduite, documentsTraduits } from "./i18n/phrases.js";
+import PhotoSwipeLightbox from "/vitrine/lib/photoswipe/photoswipe-lightbox.esm.min.js";
+import { demarrerLangue, langue, t } from "/i18n/i18n.js";
 
-const MONTANTS = ["prix", "fret", "assur"];
-const $ = (id) => document.getElementById(id);
-const selP = $("pays"), selT = $("type"), selD = $("devise");
-const anneeMax = new Date().getFullYear();
-$("annee").max = anneeMax;
-
-let taux = tauxParEuro({});   // francs CFA et euro (taux fixes) tant que les taux du jour ne sont pas chargés
-let infoTaux = null;          // { date, source, lienSource, ancien }
-let tauxCharges = false;
-
-// Lit un montant saisi à la française ("5 000,50") ou à l'anglaise ("5000.50").
-// Renvoie null si le champ est vide, NaN si la saisie n'est pas un montant valide.
-function lireMontant(el) {
-  const s = el.value.replace(/[\s  ]/g, "").replace(",", ".");
-  if (s === "") return null;
-  const v = /^\d*\.?\d+$|^\d+\.$/.test(s) ? Number(s) : NaN;
-  return isFinite(v) ? v : NaN;
-}
-function montant(id) {
-  const el = $(id), err = $(id + "-err"), v = lireMontant(el);
-  if (v !== v) {
-    el.setAttribute("aria-invalid", "true");
-    err.textContent = t("calc.montantInvalide");
-    err.hidden = false;
-    return 0;
-  }
-  el.removeAttribute("aria-invalid"); err.hidden = true;
-  return v === null ? 0 : v;
-}
-const nombre = (n, options) => new Intl.NumberFormat(localeNombres(), options).format(n);
-const separateurDecimal = () => (new Intl.NumberFormat(localeNombres()).formatToParts(1.5).find((x) => x.type === "decimal") || { value: "." }).value;
-function ecrireMontant(v, devise) {
-  if (devise === "XOF" || devise === "XAF") return String(Math.round(v));
-  return String(Math.round(v * 100) / 100).replace(".", separateurDecimal());
-}
-const fcfa = (n) => nombre(Math.round(n)) + " FCFA";
-function enDevise(n, code) {
-  if (code === "XOF") return fcfa(n);
-  if (code === "XAF") return nombre(Math.round(n)) + " FCFA (XAF)";
-  return nombre(n, { style: "currency", currency: code, maximumFractionDigits: 0 });
-}
-const radio = (name) => (document.querySelector('input[name="' + name + '"]:checked') || {}).value || "";
-// Garde un montant écrit de gauche à droite (« 1 USD = 600,89 FCFA ») dans le bon ordre au milieu d'un texte arabe.
-const isoler = (s) => "⁦" + s + "⁩";
-
-/** Écrit la phrase de la clé dans el, la valeur de la variable `nom` en gras (sans HTML : texte seulement). */
-function phraseAvecGras(el, cle, nom, valeur, idGras) {
-  const marque = "\u0001";
-  const [avant, apres = ""] = t(cle, { [nom]: marque }).split(marque);
-  const b = document.createElement("b");
-  if (idGras) b.id = idGras;
-  b.textContent = valeur;
-  el.replaceChildren(avant, b, apres);
-}
-
-function remplirListes() {
-  const vP = selP.value || "CI", vT = selT.value || "voiture", vD = selD.value || "EUR";
-  selP.replaceChildren(...Object.keys(PAYS).map((k) => new Option(t(`pays.${k}.nom`), k)));
-  selT.replaceChildren(...TYPES.map((x) => new Option(t(`types.${x.id}`), x.id)));
-  selD.replaceChildren(...DEVISES.map((d) => { const o = new Option(t(`devises.${d.code}`), d.code); o.disabled = !taux[d.code]; return o; }));
-  selP.value = vP; selT.value = vT; selD.value = taux[vD] ? vD : "EUR";
-}
-
-function afficherTaux() {
-  const el = $("taux-info");
-  const fixe = t("calc.tauxFixe");
-  if (!infoTaux) { el.textContent = fixe + (tauxCharges ? " " + t("calc.tauxIndisponible") : ""); return; }
-  const date = new Intl.DateTimeFormat(localeNombres(), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(infoTaux.date + "T00:00:00Z"));
-  let source = infoTaux.source || "?";
-  if (infoTaux.lienSource) {
-    source = document.createElement("a");
-    source.href = infoTaux.lienSource; source.textContent = infoTaux.source; source.rel = "noopener"; source.target = "_blank";
-  }
-  el.replaceChildren(fixe + " " + t(infoTaux.ancien ? "calc.tauxAncien" : "calc.tauxDuJour", { date }) + " ", source, ".");
-}
-
-// Convertit les montants déjà saisis quand on change de monnaie, pour que le calcul reste juste.
-let devisePrec = "EUR";
-function changerDevise() {
-  const d = selD.value;
-  if (d === devisePrec) return;
-  let n = 0;
-  for (const id of MONTANTS) {
-    const el = $(id), v = lireMontant(el);
-    if (v === null || v !== v) continue;
-    const c = convertir(v, devisePrec, d, taux);
-    if (c === null) continue;
-    el.value = ecrireMontant(c, d);
-    n++;
-  }
-  const c = $("conv");
-  c.textContent = n ? t("calc.convertis", { devise: t(`devises.${d}`) }) : "";
-  c.hidden = !n;
-  devisePrec = d;
-}
-
-function ligne(code, titre, explication, valeur, cls) {
-  const li = document.createElement("li");
-  if (cls) li.className = cls;
-  const c = document.createElement("span"); c.className = "code"; c.textContent = code;
-  const lab = document.createElement("span"); lab.className = "lab"; lab.textContent = titre;
-  const s = document.createElement("small"); s.textContent = explication; lab.appendChild(s);
-  const a = document.createElement("span"); a.className = "amt"; a.textContent = fcfa(valeur);
-  li.append(c, lab, a);
-  return li;
-}
-
-function texteCif(devise) {
-  if (devise === "XOF") return t("calc.cifTexte");
-  if (devise === "XAF") return t("calc.cifTexteXaf");
-  const unite = devise === "EUR"
-    ? "1 € = " + nombre(EUR, { maximumFractionDigits: 3 }) + " FCFA"
-    : "1 " + devise + " = " + nombre(convertir(1, devise, "XOF", taux), { maximumFractionDigits: 2 }) + " FCFA";
-  return t("calc.cifTexteConverti", { taux: isoler(unite) });
-}
-
-function calculer() {
-  const code = selP.value, p = PAYS[code];
-  const ty = TYPES.find((x) => x.id === selT.value) || TYPES[0];
-  const devise = selD.value, etat = radio("etat"), annee = parseInt($("annee").value, 10);
-
-  document.querySelectorAll(".cur").forEach((el) => { el.textContent = "(" + symbole(devise) + ")"; });
-  $("t-port").textContent = t(`pays.${code}.port`);
-  // Le formulaire de vérification comprend les euros et les francs CFA : les autres monnaies y sont envoyées en euros.
-  const prixSaisi = lireMontant($("prix"));
-  let lienPrix = "";
-  if (prixSaisi > 0) {
-    if (devise === "XOF" || devise === "XAF") lienPrix = "&prix=" + Math.round(prixSaisi) + "&devise=XOF";
-    else { const e = convertir(prixSaisi, devise, "EUR", taux); if (e !== null) lienPrix = "&prix=" + Math.round(e) + "&devise=EUR"; }
-  }
-  $("cta-verif").href = "verification/?pays=" + encodeURIComponent(code) + "&type=" + encodeURIComponent(ty.id) + (annee ? "&annee=" + annee : "") + lienPrix;
-  $("l-grand").textContent = t(p.enclave ? "calc.coutArrivee" : "calc.coutPort");
-  $("l-deux").textContent = t("commun.deuxPoints");
-  $("transit").hidden = !p.enclave;
-  $("transit").textContent = p.enclave ? t("calc.transit", { ville: t(`pays.${code}.ville`) }) : "";
-
-  // Chaque ligne est arrondie au franc avant d'être additionnée : le total est la somme exacte des lignes affichées.
-  const saisis = { prix: montant("prix"), fret: montant("fret"), assurance: montant("assur") };
-  let m;
-  try { m = montantsPourEstimation(saisis, devise, taux); } catch { m = { prix: 0, fret: 0, assurance: 0, devise: "EUR" }; }
-  const est = estimer({ pays: code, type: ty.id, etat, annee, ...m, anneeReference: anneeMax });
-  const { cif, total, lignes } = est;
-
-  // Vérification de l'âge
-  const al = $("alerte");
-  const classe = { neuf: "ok", annee_manquante: "info", refusee: "bad", acceptee: "ok", limite_inconnue: "warn" };
-  al.className = "alert " + classe[est.age.statut];
-  al.textContent = phraseAgeTraduite(est, t);
-  $("calc").classList.toggle("dim", est.age.statut === "refusee");
-
-  $("lignes").replaceChildren(
-    ligne("CIF", t("calc.cifTitre"), texteCif(devise), cif, "cif"),
-    ligne("DD", t("calc.ddTitre", { taux: nombre(ty.dd) }), t("calc.ddTexte", { type: t(`types.${ty.id}`).toLocaleLowerCase(localeNombres()) }), lignes.dd),
-    ligne("RS", t("calc.rsTitre"), t("calc.rsTexte"), lignes.rs),
-    ligne("PCS", t("calc.pcsTitre"), t("calc.pcsTexte"), lignes.pcs),
-    ligne("PC", t(p.aes ? "calc.pcAesTitre" : "calc.pcTitre"), t(p.aes ? "calc.pcAesTexte" : "calc.pcTexte"), lignes.pc),
-    ligne("TVA", t("calc.tvaTitre", { taux: nombre(p.tva), note: p.tvaNote ? t(`pays.${code}.tvaNote`) : "" }), t("calc.tvaTexte"), lignes.tva)
-  );
-
-  $("total").textContent = fcfa(total);
-  phraseAvecGras($("l-pct"), "calc.soitPct", "pct", cif > 0 ? nombre(total / cif, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "—", "pct");
-  $("grand").textContent = fcfa(cif + total);
-  // Rappel dans la monnaie choisie (les taxes, elles, se paient en francs CFA).
-  const rappel = devise !== "XOF" && devise !== "XAF" && taux[devise];
-  $("total-eq").hidden = $("grand-eq").hidden = !rappel;
-  if (rappel) {
-    $("total-eq").textContent = t("calc.environ", { montant: isoler(enDevise(convertir(total, "XOF", devise, taux), devise)) });
-    $("grand-eq").textContent = t("calc.environ", { montant: isoler(enDevise(convertir(cif + total, "XOF", devise, taux), devise)) });
-  }
-
-  $("docs").replaceChildren(...documentsTraduits(code, t).map(([titre, texte]) => {
-    const li = document.createElement("li");
-    const b = document.createElement("b"); b.textContent = titre;
-    const s = document.createElement("span"); s.textContent = texte;
-    li.append(b, s);
-    return li;
-  }));
-}
-
-async function chargerTaux() {
-  try {
-    const r = await fetch("/api/taux", { headers: { accept: "application/json" } });
-    const j = r.ok ? await r.json() : null;
-    if (j && j.disponible) {
-      taux = tauxParEuro(j.taux);
-      infoTaux = { date: j.date, source: j.source, lienSource: /^https:\/\//.test(j.lienSource || "") ? j.lienSource : "", ancien: !!j.ancien };
-    }
-  } catch { /* hors ligne ou API absente : francs CFA et euro seulement */ }
-  tauxCharges = true;
-  remplirListes(); afficherTaux(); calculer();
-}
+const etat = document.getElementById("etat");
+function el(tag, attrs, text){ const e=document.createElement(tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(text) e.textContent=text; return e; }
 
 await demarrerLangue();
-remplirListes();
-devisePrec = selD.value;
-afficherTaux();
-selD.addEventListener("change", () => { changerDevise(); calculer(); });
-MONTANTS.forEach((id) => $(id).addEventListener("input", () => { $("conv").hidden = true; }));
-const f = $("f");
-f.addEventListener("input", (e) => { if (e.target !== selD) calculer(); });
-f.addEventListener("change", (e) => { if (e.target !== selD) calculer(); });
-f.addEventListener("submit", (e) => e.preventDefault());
-document.addEventListener("langue", () => { remplirListes(); afficherTaux(); calculer(); });
-calculer();
-chargerTaux();
+let textesAdmin = {};
+// Les textes écrits dans l'espace admin sont en français : ils remplacent les textes par défaut en français seulement.
+function textesVitrine(){
+  if(langue() !== "fr") return;
+  if(textesAdmin.accroche) document.getElementById("accroche").textContent = textesAdmin.accroche;
+  if(textesAdmin.sous_titre) document.getElementById("sous-titre").textContent = textesAdmin.sous_titre;
+  if(textesAdmin.titre) document.getElementById("titre").textContent = textesAdmin.titre;
+}
+document.addEventListener("langue", textesVitrine);
+
+try {
+  const r = await fetch("/photos/photos.json", {cache:"no-cache"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  const data = await r.json();
+  const photos = (data.photos || []).filter(p => p && p.image);
+  textesAdmin = data;
+  textesVitrine();
+  if(!photos.length){ etat.hidden = true; document.querySelector('.hero a[href="#galerie"]').hidden = true; }
+  else {
+    etat.hidden = true;
+    const slides = document.getElementById("slides"), gal = document.getElementById("gal");
+    photos.forEach(p => {
+      const s = el("div", {class:"swiper-slide"});
+      s.appendChild(el("img", {src:p.image, alt:p.titre||"", loading:"lazy"}));
+      if(p.titre || p.description){ const c=el("div",{class:"cap"}); c.appendChild(el("b",{},p.titre||"")); if(p.description) c.appendChild(el("span",{},p.description)); s.appendChild(c); }
+      slides.appendChild(s);
+
+      const a = el("a", {href:p.image, "data-pswp-width":"1200", "data-pswp-height":"800"});
+      const img = el("img", {src:p.image, alt:p.titre||"", loading:"lazy"});
+      // PhotoSwipe a besoin des vraies dimensions : on les lit quand l'image est chargée.
+      img.addEventListener("load", () => { a.dataset.pswpWidth = img.naturalWidth; a.dataset.pswpHeight = img.naturalHeight; });
+      a.appendChild(img); gal.appendChild(a);
+    });
+    document.getElementById("diapo").hidden = false;
+    document.getElementById("galerie").hidden = false;
+    new Swiper("#diapo", { loop: photos.length > 1, autoplay: { delay: 4500, disableOnInteraction: true },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" } });
+    const lb = new PhotoSwipeLightbox({ gallery: "#gal", children: "a", pswpModule: () => import("/vitrine/lib/photoswipe/photoswipe.esm.min.js") });
+    lb.init();
+  }
+} catch(e) {
+  etat.className = "msg bad";
+  etat.removeAttribute("data-i18n");
+  etat.textContent = t("vitrine.erreur", { erreur: e.message });
+}
 </script>
 <script src="/presence.js" defer></script>
 </body>

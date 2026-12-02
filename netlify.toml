@@ -6,16 +6,22 @@
   # On ne remet pas le site en ligne quand seuls les tests, scripts, README ou réglages GitHub changent.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)scripts' ':(exclude)tests' ':(exclude)README.md' ':(exclude).github'"
 
-# L'ancienne adresse de la vitrine renvoie vers la nouvelle.
+# La vitrine est la page d'accueil : ses anciennes adresses y renvoient.
 [[redirects]]
   from = "/outils/galerie.html"
-  to = "/vitrine/"
+  to = "/"
   status = 301
+
+[[redirects]]
+  from = "/vitrine/"
+  to = "/"
+  status = 301
+  force = true
 
 # Les anciens outils ont quitté ce site : leurs anciens liens ramènent au calculateur.
 [[redirects]]
   from = "/outils/*"
-  to = "/"
+  to = "/calculateur/"
   status = 301
 
 # Les fichiers source de l'API et des tests ne sont pas des pages publiques.

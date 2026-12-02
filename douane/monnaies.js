@@ -17,6 +17,29 @@ export const DEVISES = [
 ];
 
 export const CODES_DEVISES = DEVISES.map((d) => d.code);
+
+/**
+ * Monnaies par pays d'arrivée (recherche du 2 décembre 2026, voir README) :
+ *   locale    = monnaie du pays, choisie par défaut dans le calculateur ;
+ *   courantes = monnaies souvent utilisées pour acheter et importer un véhicule vers ce pays,
+ *               affichées en tête du sélecteur.
+ * Les 8 pays de l'UEMOA ont la même monnaie, le franc CFA de l'Ouest (XOF). L'euro (Europe) et le dollar
+ * (États-Unis, Dubaï, Asie) sont courants partout ; le naira compte au Bénin et au Niger, liés au commerce
+ * de véhicules d'occasion avec le Nigeria.
+ */
+export const MONNAIES_PAYS = {
+  BJ: { locale: "XOF", courantes: ["XOF", "EUR", "USD", "NGN"] },
+  BF: { locale: "XOF", courantes: ["XOF", "EUR", "USD"] },
+  CI: { locale: "XOF", courantes: ["XOF", "EUR", "USD"] },
+  GW: { locale: "XOF", courantes: ["XOF", "EUR", "USD"] },
+  ML: { locale: "XOF", courantes: ["XOF", "EUR", "USD"] },
+  NE: { locale: "XOF", courantes: ["XOF", "EUR", "USD", "NGN"] },
+  SN: { locale: "XOF", courantes: ["XOF", "EUR", "USD"] },
+  TG: { locale: "XOF", courantes: ["XOF", "EUR", "USD"] },
+};
+
+/** Monnaie par défaut d'un pays (franc CFA de l'Ouest si le pays est inconnu). */
+export const monnaieDuPays = (code) => MONNAIES_PAYS[code]?.locale || "XOF";
 /** Monnaies dont le taux change chaque jour (à récupérer auprès d'une source de taux). */
 export const DEVISES_VARIABLES = DEVISES.filter((d) => !d.fixe).map((d) => d.code);
 

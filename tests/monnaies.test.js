@@ -1,7 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { EUR, estimer } from "../douane/regles.js";
-import { DEVISES, CODES_DEVISES, tauxParEuro, convertir, montantsPourEstimation, symbole } from "../douane/monnaies.js";
+import { EUR, PAYS, estimer } from "../douane/regles.js";
+import { DEVISES, CODES_DEVISES, MONNAIES_PAYS, monnaieDuPays, tauxParEuro, convertir, montantsPourEstimation, symbole } from "../douane/monnaies.js";
+
+test("chaque pays a sa monnaie par défaut et ses monnaies courantes, toutes proposées", () => {
+  assert.deepEqual(Object.keys(MONNAIES_PAYS).sort(), Object.keys(PAYS).sort());
+  for (const [pays, m] of Object.entries(MONNAIES_PAYS)) {
+    assert.ok(CODES_DEVISES.includes(m.locale), pays);
+    assert.equal(m.courantes[0], m.locale, pays + " : la monnaie du pays vient en premier");
+    for (const c of m.courantes) assert.ok(CODES_DEVISES.includes(c), pays + " " + c);
+  }
+  assert.equal(monnaieDuPays("CI"), "XOF");
+  assert.equal(monnaieDuPays("??"), "XOF");
+});
 
 const DU_JOUR = { USD: 1.086, NGN: 1480.14, GHS: 12.95, MAD: 10.96, CNY: 7.238, AED: 3.989 };
 

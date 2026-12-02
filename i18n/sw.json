@@ -5,17 +5,56 @@
     "verifier": "Kagua gari langu",
     "vitrine": "Maonyesho yetu",
     "vitrineFleche": "Maonyesho yetu →",
-    "deuxPoints": ": "
+    "deuxPoints": ": ",
+    "calculateur": "Kikokotoo cha forodha →",
+    "marque": "Douane Afrique"
   },
   "pays": {
-    "BJ": { "nom": "Benin", "en": "nchini Benin", "port": "Bandari ya Cotonou", "note": " (kikomo kinahitaji kuthibitishwa na forodha ya Benin)" },
-    "BF": { "nom": "Burkina Faso", "en": "nchini Burkina Faso", "port": "Ofisi ya forodha ya Ouagadougou", "ville": "Ouagadougou" },
-    "CI": { "nom": "Kodivaa", "en": "nchini Kodivaa", "port": "Bandari ya Abidjan" },
-    "GW": { "nom": "Ginebisau", "en": "nchini Ginebisau", "port": "Bandari ya Bissau", "tvaNote": " (kiwango kinahitaji kuthibitishwa)" },
-    "ML": { "nom": "Mali", "en": "nchini Mali", "port": "Ofisi ya forodha ya Bamako", "ville": "Bamako" },
-    "NE": { "nom": "Niger", "en": "nchini Niger", "port": "Ofisi ya forodha ya Niamey", "ville": "Niamey" },
-    "SN": { "nom": "Senegali", "en": "nchini Senegali", "port": "Bandari ya Dakar" },
-    "TG": { "nom": "Togo", "en": "nchini Togo", "port": "Bandari ya Lomé" }
+    "BJ": {
+      "nom": "Benin",
+      "en": "nchini Benin",
+      "port": "Bandari ya Cotonou",
+      "note": " (kikomo kinahitaji kuthibitishwa na forodha ya Benin)"
+    },
+    "BF": {
+      "nom": "Burkina Faso",
+      "en": "nchini Burkina Faso",
+      "port": "Ofisi ya forodha ya Ouagadougou",
+      "ville": "Ouagadougou"
+    },
+    "CI": {
+      "nom": "Kodivaa",
+      "en": "nchini Kodivaa",
+      "port": "Bandari ya Abidjan"
+    },
+    "GW": {
+      "nom": "Ginebisau",
+      "en": "nchini Ginebisau",
+      "port": "Bandari ya Bissau",
+      "tvaNote": " (kiwango kinahitaji kuthibitishwa)"
+    },
+    "ML": {
+      "nom": "Mali",
+      "en": "nchini Mali",
+      "port": "Ofisi ya forodha ya Bamako",
+      "ville": "Bamako"
+    },
+    "NE": {
+      "nom": "Niger",
+      "en": "nchini Niger",
+      "port": "Ofisi ya forodha ya Niamey",
+      "ville": "Niamey"
+    },
+    "SN": {
+      "nom": "Senegali",
+      "en": "nchini Senegali",
+      "port": "Bandari ya Dakar"
+    },
+    "TG": {
+      "nom": "Togo",
+      "en": "nchini Togo",
+      "port": "Bandari ya Lomé"
+    }
   },
   "types": {
     "voiture": "Gari dogo la abiria",
@@ -58,7 +97,7 @@
     "prix": "Bei ya kununua gari",
     "fret": "Usafirishaji wa baharini",
     "assurance": "Bima ya usafirishaji",
-    "exemple": "Mfano uliojazwa tayari: gari lililotumika la mwaka 2022 kwa €5,000. Weka takwimu zako (koma au nukta zinakubaliwa); hesabu inajisasisha yenyewe.",
+    "exemple": "Mfano uliojazwa tayari: gari lililotumika la mwaka 2022 kwa €5,000, limebadilishwa kuwa sarafu uliyochagua. Weka takwimu zako (koma au nukta zinakubaliwa); hesabu inajisasisha yenyewe.",
     "montantInvalide": "Kiasi hakitambuliki. Tumia tarakimu tu, kwa mfano 5000 au 5000.50.",
     "convertis": "Kiasi kimebadilishwa kuwa {{devise}}.",
     "tauxFixe": "€1 = FCFA 655.957: kiwango cha kudumu kisheria (XOF na XAF).",
@@ -69,7 +108,7 @@
     "bulletin": "Hati ya makadirio",
     "cifTitre": "Thamani ya forodha",
     "cifTexte": "Bei + usafirishaji + bima. Kodi zote zinahesabiwa kutokana na kiasi hiki.",
-    "cifTexteConverti": "Bei + usafirishaji + bima, imebadilishwa kuwa FCFA ({{taux}}). Kodi zote zinahesabiwa kutokana na kiasi hiki.",
+    "cifTexteConverti": "Bei + usafirishaji + bima. Forodha huhesabu kodi kwa FCFA ({{taux}}); hapa zinaonyeshwa kwa {{devise}}.",
     "cifTexteXaf": "Bei + usafirishaji + bima. Faranga CFA ya Afrika ya Kati (XAF) ina thamani sawa kabisa na faranga CFA ya Afrika Magharibi (XOF). Kodi zote zinahesabiwa kutokana na kiasi hiki.",
     "ddTitre": "Ushuru wa forodha · {{taux}}%",
     "ddTexte": "Kodi kuu. Kiwango chake kinategemea aina ya gari: {{type}}.",
@@ -87,14 +126,16 @@
     "soitPct": "Yaani {{pct}} ya thamani ya CIF",
     "coutPort": "Gharama jumla bandarini",
     "coutArrivee": "Gharama jumla unapofika",
-    "environ": "takriban {{montant}}",
     "transit": "Nchi isiyo na bahari: gari linashushwa katika bandari jirani (Abidjan, Lomé, Cotonou, Dakar, Tema…) kisha linafika {{ville}} kwa barabara. Gharama za kupitisha na za usafiri wa barabarani hazijajumuishwa.",
     "ctaTitre": "Unanunua gari hili nje ya nchi?",
     "ctaTexte": "Kagulisha tangazo kabla ya kulipa: umri, gharama jumla, nyaraka.",
     "ctaBouton": "Kagulisha →",
     "papiers": "Nyaraka za kuandaa unapofika",
     "documents": "Nyaraka za kuandaa",
-    "avertissement": "Makadirio ya kukadiria tu, kulingana na ushuru wa pamoja wa UEMOA. Kila mstari umekadiriwa hadi faranga moja, kama kwenye hati ya tathmini ya forodha. Kiasi halisi kinaweza kubadilika kulingana na ukubwa wa injini, umri, kodi za kitaifa na thamani inayokubaliwa na forodha. Hazijajumuishwa: ada ya wakala wa forodha, gharama za bandari na maegesho, usajili, bima ya ndani. Thibitisha kila mara na forodha au wakala wa forodha aliyesajiliwa."
+    "avertissement": "Makadirio ya kukadiria tu, kulingana na ushuru wa pamoja wa UEMOA. Kila mstari umekadiriwa hadi faranga moja, kama kwenye hati ya tathmini ya forodha. Kiasi halisi kinaweza kubadilika kulingana na ukubwa wa injini, umri, kodi za kitaifa na thamani inayokubaliwa na forodha. Hazijajumuishwa: ada ya wakala wa forodha, gharama za bandari na maegesho, usajili, bima ya ndani. Thibitisha kila mara na forodha au wakala wa forodha aliyesajiliwa.",
+    "enFcfa": "Kinacholipwa forodhani, kwa FCFA: {{montant}}",
+    "monnaiesCourantes": "Sarafu zinazotumika sana {{enPays}}",
+    "autresMonnaies": "Sarafu nyingine"
   },
   "age": {
     "ans_one": "mwaka {{count}}",
@@ -106,13 +147,34 @@
     "inconnue": "Gari hili lina umri wa {{age}}. Kikokotoo hiki hakijui kikomo cha umri kwa aina hii ya gari {{enPays}}. Baadhi ya nchi huweka kikomo kwa magari ya biashara na ya zamani: thibitisha na forodha au wakala wa forodha kabla ya kununua."
   },
   "docs": {
-    "facture": { "titre": "Ankara ya ununuzi", "texte": "Inatolewa na muuzaji au wakala wa magari." },
-    "connaissement": { "titre": "Hati ya shehena (Bill of Lading)", "texte": "Inatolewa na kampuni ya meli wakati wa kusafirisha." },
-    "carteGrise": { "titre": "Kadi halisi ya usajili wa gari", "texte": "Ipate kutoka kwa muuzaji, ikiwa halisi." },
-    "identite": { "titre": "Kitambulisho cha mwagizaji", "texte": "Kitambulisho au pasipoti halali." },
-    "fiscal": { "titre": "Namba ya utambulisho wa mlipakodi", "texte": "Inahitajika katika baadhi ya nchi, kutoka mamlaka ya kodi." },
-    "transit": { "titre": "Nyaraka za kupitisha", "texte": "Zinaandaliwa katika bandari ya kushushia ili kuvuka nchi jirani hadi mpakani." },
-    "declaration": { "titre": "Tamko la forodha", "texte": "Linafanywa na wakala wa forodha aliyesajiliwa ({{port}})." }
+    "facture": {
+      "titre": "Ankara ya ununuzi",
+      "texte": "Inatolewa na muuzaji au wakala wa magari."
+    },
+    "connaissement": {
+      "titre": "Hati ya shehena (Bill of Lading)",
+      "texte": "Inatolewa na kampuni ya meli wakati wa kusafirisha."
+    },
+    "carteGrise": {
+      "titre": "Kadi halisi ya usajili wa gari",
+      "texte": "Ipate kutoka kwa muuzaji, ikiwa halisi."
+    },
+    "identite": {
+      "titre": "Kitambulisho cha mwagizaji",
+      "texte": "Kitambulisho au pasipoti halali."
+    },
+    "fiscal": {
+      "titre": "Namba ya utambulisho wa mlipakodi",
+      "texte": "Inahitajika katika baadhi ya nchi, kutoka mamlaka ya kodi."
+    },
+    "transit": {
+      "titre": "Nyaraka za kupitisha",
+      "texte": "Zinaandaliwa katika bandari ya kushushia ili kuvuka nchi jirani hadi mpakani."
+    },
+    "declaration": {
+      "titre": "Tamko la forodha",
+      "texte": "Linafanywa na wakala wa forodha aliyesajiliwa ({{port}})."
+    }
   },
   "verif": {
     "titrePage": "Kagua gari langu",

@@ -5,17 +5,56 @@
     "verifier": "Get my vehicle checked",
     "vitrine": "Our showcase",
     "vitrineFleche": "Our showcase →",
-    "deuxPoints": ": "
+    "deuxPoints": ": ",
+    "calculateur": "Customs calculator →",
+    "marque": "Douane Afrique"
   },
   "pays": {
-    "BJ": { "nom": "Benin", "en": "in Benin", "port": "Port of Cotonou", "note": " (limit to be confirmed with Benin customs)" },
-    "BF": { "nom": "Burkina Faso", "en": "in Burkina Faso", "port": "Ouagadougou customs office", "ville": "Ouagadougou" },
-    "CI": { "nom": "Côte d'Ivoire", "en": "in Côte d'Ivoire", "port": "Port of Abidjan" },
-    "GW": { "nom": "Guinea-Bissau", "en": "in Guinea-Bissau", "port": "Port of Bissau", "tvaNote": " (rate to be confirmed)" },
-    "ML": { "nom": "Mali", "en": "in Mali", "port": "Bamako customs office", "ville": "Bamako" },
-    "NE": { "nom": "Niger", "en": "in Niger", "port": "Niamey customs office", "ville": "Niamey" },
-    "SN": { "nom": "Senegal", "en": "in Senegal", "port": "Port of Dakar" },
-    "TG": { "nom": "Togo", "en": "in Togo", "port": "Port of Lomé" }
+    "BJ": {
+      "nom": "Benin",
+      "en": "in Benin",
+      "port": "Port of Cotonou",
+      "note": " (limit to be confirmed with Benin customs)"
+    },
+    "BF": {
+      "nom": "Burkina Faso",
+      "en": "in Burkina Faso",
+      "port": "Ouagadougou customs office",
+      "ville": "Ouagadougou"
+    },
+    "CI": {
+      "nom": "Côte d'Ivoire",
+      "en": "in Côte d'Ivoire",
+      "port": "Port of Abidjan"
+    },
+    "GW": {
+      "nom": "Guinea-Bissau",
+      "en": "in Guinea-Bissau",
+      "port": "Port of Bissau",
+      "tvaNote": " (rate to be confirmed)"
+    },
+    "ML": {
+      "nom": "Mali",
+      "en": "in Mali",
+      "port": "Bamako customs office",
+      "ville": "Bamako"
+    },
+    "NE": {
+      "nom": "Niger",
+      "en": "in Niger",
+      "port": "Niamey customs office",
+      "ville": "Niamey"
+    },
+    "SN": {
+      "nom": "Senegal",
+      "en": "in Senegal",
+      "port": "Port of Dakar"
+    },
+    "TG": {
+      "nom": "Togo",
+      "en": "in Togo",
+      "port": "Port of Lomé"
+    }
   },
   "types": {
     "voiture": "Passenger car",
@@ -58,7 +97,7 @@
     "prix": "Vehicle purchase price",
     "fret": "Sea freight",
     "assurance": "Shipping insurance",
-    "exemple": "Pre-filled example: a used 2022 car at €5,000. Replace with your own figures (comma or point accepted); the calculation updates automatically.",
+    "exemple": "Pre-filled example: a used 2022 car at €5,000, converted into the chosen currency. Replace with your own figures (comma or point accepted); the calculation updates automatically.",
     "montantInvalide": "Amount not recognised. Use digits only, for example 5000 or 5000.50.",
     "convertis": "Amounts converted to {{devise}}.",
     "tauxFixe": "€1 = 655.957 FCFA: fixed legal rate (XOF and XAF).",
@@ -69,7 +108,7 @@
     "bulletin": "Estimate slip",
     "cifTitre": "Customs value",
     "cifTexte": "Price + freight + insurance. All taxes are calculated from this amount.",
-    "cifTexteConverti": "Price + freight + insurance, converted to FCFA ({{taux}}). All taxes are calculated from this amount.",
+    "cifTexteConverti": "Price + freight + insurance. Customs calculates the taxes in FCFA ({{taux}}); they are shown here in {{devise}}.",
     "cifTexteXaf": "Price + freight + insurance. The Central African CFA franc (XAF) is worth exactly the West African CFA franc (XOF). All taxes are calculated from this amount.",
     "ddTitre": "Customs duty · {{taux}}%",
     "ddTexte": "The main tax. Its rate depends on the vehicle type: {{type}}.",
@@ -87,14 +126,16 @@
     "soitPct": "That is {{pct}} of the CIF value",
     "coutPort": "Total cost at the port",
     "coutArrivee": "Total cost on arrival",
-    "environ": "about {{montant}}",
     "transit": "Landlocked country: the vehicle is unloaded at a neighbouring port (Abidjan, Lomé, Cotonou, Dakar, Tema…) and then travels to {{ville}} by road. Transit and road transport costs are not included.",
     "ctaTitre": "Buying this vehicle abroad?",
     "ctaTexte": "Have the listing checked before you pay: age, total cost, papers.",
     "ctaBouton": "Get it checked →",
     "papiers": "Papers to prepare on arrival",
     "documents": "Documents to prepare",
-    "avertissement": "Indicative estimate, based on the WAEMU common tariff. Each line is rounded to the franc, as on a customs assessment slip. The actual amount may vary with engine size, age, national taxes and the value set by customs. Not included: customs broker fees, port and parking charges, registration, local insurance. Always check with customs or a licensed customs broker."
+    "avertissement": "Indicative estimate, based on the WAEMU common tariff. Each line is rounded to the franc, as on a customs assessment slip. The actual amount may vary with engine size, age, national taxes and the value set by customs. Not included: customs broker fees, port and parking charges, registration, local insurance. Always check with customs or a licensed customs broker.",
+    "enFcfa": "Payable to customs, in FCFA: {{montant}}",
+    "monnaiesCourantes": "Common currencies {{enPays}}",
+    "autresMonnaies": "Other currencies"
   },
   "age": {
     "ans_one": "{{count}} year",
@@ -106,13 +147,34 @@
     "inconnue": "This vehicle is {{age}} old. This calculator does not know the age limit for this type of vehicle {{enPays}}. Some countries set one for commercial and older vehicles: check with customs or a customs broker before buying."
   },
   "docs": {
-    "facture": { "titre": "Purchase invoice", "texte": "Provided by the seller or the dealer." },
-    "connaissement": { "titre": "Bill of lading", "texte": "Issued by the shipping company at departure." },
-    "carteGrise": { "titre": "Original registration certificate", "texte": "To be obtained from the seller, in original." },
-    "identite": { "titre": "Importer's identity document", "texte": "Valid ID card or passport." },
-    "fiscal": { "titre": "Tax identification number", "texte": "Required in some countries, from the tax office." },
-    "transit": { "titre": "Transit documents", "texte": "Issued at the port of unloading to cross the neighbouring country up to the border." },
-    "declaration": { "titre": "Customs declaration", "texte": "Filed by a licensed customs broker at {{port}}." }
+    "facture": {
+      "titre": "Purchase invoice",
+      "texte": "Provided by the seller or the dealer."
+    },
+    "connaissement": {
+      "titre": "Bill of lading",
+      "texte": "Issued by the shipping company at departure."
+    },
+    "carteGrise": {
+      "titre": "Original registration certificate",
+      "texte": "To be obtained from the seller, in original."
+    },
+    "identite": {
+      "titre": "Importer's identity document",
+      "texte": "Valid ID card or passport."
+    },
+    "fiscal": {
+      "titre": "Tax identification number",
+      "texte": "Required in some countries, from the tax office."
+    },
+    "transit": {
+      "titre": "Transit documents",
+      "texte": "Issued at the port of unloading to cross the neighbouring country up to the border."
+    },
+    "declaration": {
+      "titre": "Customs declaration",
+      "texte": "Filed by a licensed customs broker at {{port}}."
+    }
   },
   "verif": {
     "titrePage": "Get my vehicle checked",
