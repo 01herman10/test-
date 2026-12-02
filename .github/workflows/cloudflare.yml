@@ -34,7 +34,10 @@ jobs:
         run: npm test
       - name: Mise en ligne
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        run: npm run cf:build && npx wrangler pages deploy --branch "$GITHUB_REF_NAME"
+        run: |
+          npm run cf:build
+          npx wrangler pages deploy --branch "$GITHUB_REF_NAME"
       - name: Réglages manquants
         if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
-        run: echo "::warning::CLOUDFLARE_API_TOKEN ou CLOUDFLARE_ACCOUNT_ID manquant dans les secrets GitHub : mise en ligne sautée."
+        run: |
+          echo "::warning::CLOUDFLARE_API_TOKEN ou CLOUDFLARE_ACCOUNT_ID manquant dans les secrets GitHub, mise en ligne sautée."
