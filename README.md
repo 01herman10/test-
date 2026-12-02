@@ -65,7 +65,7 @@ Le même site peut être publié sur Cloudflare Pages, sans rien enlever de la v
 | Redirections de `netlify.toml` | `dist/_redirects`, créé par `scripts/construire-cloudflare.mjs` |
 | Connexion GitHub de `/admin/` (OAuth Netlify) | `functions/api/auth.js` et `callback.js`, activés quand `GITHUB_CLIENT_ID` est rempli dans `wrangler.toml` (sinon `/admin/` renvoie vers Netlify) |
 
-**Mise en ligne automatique** : `.github/workflows/cloudflare.yml` lance les tests puis met le site en ligne à chaque envoi sur GitHub (branche `main` → adresse principale, autres branches → adresse d'essai `<branche>.douane-afrique.pages.dev`). Il faut les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
+**Mise en ligne automatique (active)** : `.github/workflows/cloudflare.yml` lance les tests puis met le site en ligne à chaque envoi sur GitHub (branche `main` → adresse principale, autres branches → adresse d'essai `<branche>.douane-afrique.pages.dev`). Secrets GitHub réglés : `CLOUDFLARE_API_TOKEN` (jeton Cloudflare « GitHub mise en ligne ») et `CLOUDFLARE_ACCOUNT_ID`.
 À la main : `npm run cf:deploy`. Les en-têtes de sécurité (`dist/_headers`) sont créés au même moment.
 Sur Cloudflare, pas de notification e-mail automatique à chaque demande : consulter `/suivi/`.
 
